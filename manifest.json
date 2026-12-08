@@ -1,0 +1,17 @@
+{
+  "name": "西洋占星術占いアプリ",
+  "short_name": "西洋占星術占い",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#12172e",
+  "theme_color": "#12172e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
