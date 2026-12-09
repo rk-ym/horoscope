@@ -224,7 +224,25 @@
   .menu-btn:hover{background:rgba(35,42,82,.88);transform:translateY(-1px)}
   .menu-btn .mi{font-size:1rem;line-height:1}
   @media (prefers-color-scheme: light){.menu-btn{background:rgba(20,24,52,.72);color:#f6efdb;border-color:#e8c476}.menu-btn:hover{background:rgba(35,42,82,.88)}}
-  #form,#librarySection,#mbtiGuide,#beginnerGuide{scroll-margin-top:14px}
+  #form,#compatForm,#librarySection,#mbtiGuide,#beginnerGuide{scroll-margin-top:14px}
+  /* stress relief */
+  .stress-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  @media(min-width:640px){.stress-grid{grid-template-columns:1fr 1fr}}
+  .stress-card{border:1px solid var(--line);border-radius:14px;padding:15px 16px;background:rgba(168,216,200,.08)}
+  @media (prefers-color-scheme: light){.stress-card{background:#eef7f1}}
+  .stress-card .s-tag{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.05em;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mint);margin-bottom:7px}
+  .stress-card h4{margin:0 0 6px;font-size:.96rem;line-height:1.45}
+  .stress-card p{font-size:.89rem;color:var(--ink-soft);line-height:1.7}
+  /* 2027 peek */
+  .y27-theme{border:1px solid rgba(232,196,118,.5);background:rgba(232,196,118,.09);border-radius:14px;padding:16px;margin-top:14px}
+  @media (prefers-color-scheme: light){.y27-theme{background:#fdf6e3}}
+  .y27-theme .y27-kw{display:inline-block;font-size:.74rem;font-weight:900;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--gold);margin-bottom:8px}
+  .y27-theme h4{margin:0 0 6px;font-family:"Shippori Mincho",serif;font-size:1.12rem;line-height:1.5}
+  .y27-theme p{font-size:.92rem}
+  .y27-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  @media(min-width:640px){.y27-grid{grid-template-columns:1fr 1fr}}
+  .y27-months{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .y27-month{border:1px solid var(--gold);border-radius:999px;padding:7px 14px;font-weight:900;font-size:.88rem;color:var(--gold);background:rgba(232,196,118,.08)}
   .beginner-guide{margin-top:34px}
   .beginner-guide>h2{font-family:"Shippori Mincho",serif;text-align:center;font-size:1.45rem;color:#f6efdb;line-height:1.4}
   .beginner-guide>.guide-lead{text-align:center;color:#c9c2e8;font-size:.9rem;margin-top:8px;max-width:620px;margin-left:auto;margin-right:auto}
@@ -381,6 +399,7 @@
       <a class="menu-btn" href="#librarySection"><span class="mi" aria-hidden="true">📚</span>ほしぞら手帳</a>
       <a class="menu-btn" href="#mbtiGuide"><span class="mi" aria-hidden="true">🧭</span>ほし×MBTI対比表</a>
       <a class="menu-btn" href="#beginnerGuide"><span class="mi" aria-hidden="true">🔰</span>やさしい解説</a>
+      <a class="menu-btn" href="#compatForm"><span class="mi" aria-hidden="true">♥</span>あの人との相性占い</a>
     </nav>
   </header>
 
@@ -622,12 +641,36 @@
       <div class="compat" id="rCompat"></div>
     </section>
 
+    <section class="card block" id="stressBlock">
+      <h3><span class="ic">🌿</span>おすすめのストレス解消法 ― あなたの星に合わせたリフレッシュ</h3>
+      <p id="stressIntro"></p>
+      <div class="stress-grid" id="stressList"></div>
+      <p style="margin-top:14px;font-size:.84rem;color:var(--muted)">※ 星の配置から読む、気分転換のヒントです。ピンと来たものだけ、無理のない範囲でゆるっと試してみてね。</p>
+    </section>
+
     <section class="card block">
       <h3><span class="ic">🔮</span>今日の運勢 <span class="fortune-date" id="rToday"></span></h3>
       <p id="rFortuneMsg"></p>
       <div class="score-grid" id="rScores"></div>
       <div class="lucky" id="rLucky"></div>
       <button class="again" type="button" id="againBtn">もう一度占う（入力に戻る）</button>
+    </section>
+
+    <section class="card block" id="year2027Block">
+      <h3><span class="ic">🔭</span>2027年のじぶんを覗き見</h3>
+      <p id="y27Intro"></p>
+      <div class="y27-theme">
+        <span class="y27-kw" id="y27Kw"></span>
+        <h4 id="y27ThemeTitle"></h4>
+        <p id="y27ThemeBody"></p>
+      </div>
+      <div class="y27-grid" id="y27Cats"></div>
+      <div class="mini" style="margin-top:16px">
+        <h4>✨ チャンスが巡ってきやすい時期</h4>
+        <p style="color:var(--ink-soft);font-size:.92rem" id="y27ChanceText"></p>
+        <div class="y27-months" id="y27Months"></div>
+      </div>
+      <p style="margin-top:14px;font-size:.84rem;color:var(--muted)">※ 2027年はまだ少し先の話。これは星の配置から読む「こんな流れになりそう」というエンタメの覗き見です。未来は決まっているものではなく、ヒントとして楽しく受け取ってね。</p>
     </section>
     <section class="card save-bar" id="natalSaveBar">
       <h3><span class="ic">📚</span>この占いを保存する</h3>
@@ -1426,6 +1469,137 @@ document.getElementById('form').addEventListener('submit',function(ev){
     comp.appendChild(a);
   });
 
+  /* ---------- stress relief + 2027 peek (from sun / moon / element balance) ---------- */
+  (function(){
+    var domEl='火',domN=-1,weakEl='火',weakN=99;
+    ['火','地','風','水'].forEach(function(k){ if(statE[k]>domN){domN=statE[k];domEl=k;} if(statE[k]<weakN){weakN=statE[k];weakEl=k;} });
+    /* --- stress relief --- */
+    var sIntro=document.getElementById('stressIntro');
+    if(sIntro) sIntro.textContent='あなたの10天体は「'+domEl+'」のエレメントが多め（10個中'+domN+'個）で、太陽星座は'+sun.name+'、心の素顔を表す月星座は'+moon.name+'。その組み合わせから、あなたに合いそうな気分転換を4つ選びました。';
+    var DOM_TIP={
+      '火':{t:'体を動かして、熱を外へ逃がす',b:'火のエレメントが多めのあなたは、モヤモヤを頭の中だけで抱えると煮詰まりやすいタイプ。10分だけ早歩きする、好きな曲で体を揺らす、階段を使うなど、小さく体を動かすと気持ちの切り替えが早くなりそうです。'},
+      '地':{t:'五感が喜ぶ「いつもの心地よさ」に戻る',b:'地のエレメントが多めのあなたは、予定や環境が乱れると疲れがたまりやすいタイプ。温かい飲み物を両手で持ってゆっくり飲む、お気に入りの香りや肌触りの良いものに触れるなど、五感が「安心」と感じる時間を作ってみて。'},
+      '風':{t:'頭の中のタブを閉じる時間を作る',b:'風のエレメントが多めのあなたは、考えごとが次々に浮かんで頭が休まらないタイプかも。スマホを少し離してぼーっと空を見る、浮かんだことをメモに書き出して頭の外に出す、短いおしゃべりで笑う——そんな「脳の休憩」が合いそうです。'},
+      '水':{t:'気持ちをため込まず、そっと流す',b:'水のエレメントが多めのあなたは、周りの空気や人の気持ちを受け取りやすいタイプ。ぬるめのお風呂やシャワーで一区切りつける、好きな音楽や映像で思い切り世界に浸るなど、「感じるままに流す」時間が心を軽くしてくれそうです。'}
+    };
+    var MOON_TIP=[
+      {t:'短く動いて、スイッチを切り替える',b:'月がおひつじ座のあなたは、モヤモヤが体にたまりやすいタイプ。その場で伸びをする、短い散歩に出るなど、小さな「始める」動作が気分転換の合図になりそうです。'},
+      {t:'美味しいものと、ふわふわに包まれる',b:'月がおうし座のあなたは、五感の心地よさが一番の充電。好きな飲み物やおやつを用意して、ソファや毛布など「お気に入りの場所」でゆっくり味わってみて。'},
+      {t:'気持ちを言葉にして、外に出す',b:'月がふたご座のあなたは、頭の中で考えがぐるぐるしやすいタイプ。メモに気持ちを書き出す、信頼できる人と他愛ないおしゃべりをするなど、言葉にすると心が整理されやすいです。'},
+      {t:'安心できる「自分の場所」でぬくぬくする',b:'月がかに座のあなたは、安心感が何よりの薬。おうちの好きな一角で温かい飲み物を飲む、大切な人やペットの近くで過ごすなど、「守られている感じ」が心をほぐしてくれそうです。'},
+      {t:'好きな自分に戻れる時間を取る',b:'月がしし座のあなたは、ワクワクや「好き！」が心の栄養。推し活や趣味の時間、お気に入りの服を着るなど、自分が主役になれるひとときが元気を戻してくれそうです。'},
+      {t:'小さな片付けで、頭をすっきりさせる',b:'月がおとめ座のあなたは、身の回りが整うと心も整いやすいタイプ。机の上の一角だけ、バッグの中だけなど、小さな範囲を片付ける・リスト化すると、気持ちにも区切りがつきそうです。'},
+      {t:'美しいものを見て、バランスを取り戻す',b:'月がてんびん座のあなたは、人間関係の空気に敏感なタイプ。好きな音楽や絵、花など「きれいだな」と感じるものに触れる時間と、穏やかな人とのひとときが心のバランスを戻してくれそうです。'},
+      {t:'一人で深く没頭できる世界に浸る',b:'月がさそり座のあなたは、気持ちが深く沈みやすい分、没頭が一番のリセット。好きな作品の世界にどっぷり浸る、信頼できる一人とだけ本音を話すなど、「深く・静かに」が合いそうです。'},
+      {t:'場所を変えて、遠くを見る',b:'月がいて座のあなたは、同じ場所・同じ空気が続くと息が詰まりやすいタイプ。少し遠くの景色を見に行く、旅や遠くの街の写真を眺めるなど、「広い世界」を感じると心が軽くなりそうです。'},
+      {t:'小さな「できた」を一つ作る',b:'月がやぎ座のあなたは、責任感が強く休むのが苦手なタイプかも。終わらせられる小さな用事を一つ片付けて「できた」と確認したら、あとは堂々と休む——そのメリハリが合いそうです。'},
+      {t:'いつもと違うことを、ちょっとだけ',b:'月がみずがめ座のあなたは、頭の刺激が心の栄養。いつもと違う道を歩く、新しいお店や動画をのぞく、気の合う仲間と他愛ない話をするなど、小さな「新しさ」が気分をほぐしてくれそうです。'},
+      {t:'ぼーっと夢の世界に漂う時間を持つ',b:'月がうお座のあなたは、周りの雰囲気をもらいやすいタイプ。音楽を聴きながら目を閉じる、お風呂でぼーっとする、物語の世界に浸るなど、境界をゆるめる時間が心を回復させてくれそうです。'}
+    ];
+    var SUN_TIP=[
+      '太陽がおひつじ座のあなたは「新しいことへの挑戦」で元気が戻りやすいタイプ。気になっていた小さなことに、今日まず一歩だけ踏み出してみて。',
+      '太陽がおうし座のあなたは「自分のペースを取り戻すこと」が充電の鍵。急がなくていい時間をあえて作って、好きな味や香りをゆっくり楽しんでみて。',
+      '太陽がふたご座のあなたは「知ること・話すこと」で元気が出るタイプ。気になる記事や本をのぞく、誰かと軽くおしゃべりするなど、好奇心を満たす時間が合いそうです。',
+      '太陽がかに座のあなたは「大切な人を大切にする時間」で満たされるタイプ。家族や仲の良い人と食卓を囲む、近況を聞くなど、あたたかい関わりが力になりそうです。',
+      '太陽がしし座のあなたは「表現すること・褒め合うこと」で輝くタイプ。好きな格好をする、作品や推しについて語るなど、ワクワクを外に出す時間を作ってみて。',
+      '太陽がおとめ座のあなたは「役に立てた実感」で元気が戻るタイプ。小さな改善や誰かへのさりげないサポートなど、「整える・助ける」が心の充電になりそうです。',
+      '太陽がてんびん座のあなたは「心地よい人間関係と美しさ」で整うタイプ。素敵なカフェや空間で過ごす、気の合う人と穏やかに話す時間が合いそうです。',
+      '太陽がさそり座のあなたは「とことん掘り下げること」で満たされるタイプ。好きなテーマを深く調べる、推しの沼に浸るなど、集中の時間が心をリセットしてくれそうです。',
+      '太陽がいて座のあなたは「遠くへ思いを馳せること」で元気が出るタイプ。旅の計画を眺める、知らない分野の話を聞くなど、視野が広がる時間が合いそうです。',
+      '太陽がやぎ座のあなたは「積み上げが見えること」で安心するタイプ。貯金や記録など、コツコツの成果を目で確認する時間が、次の元気をくれそうです。',
+      '太陽がみずがめ座のあなたは「自分らしい発想を楽しむこと」で輝くタイプ。好きな分野の新しい情報に触れる、仲間と未来の話をする時間が合いそうです。',
+      '太陽がうお座のあなたは「優しい世界に触れること」で満たされるタイプ。音楽や映画、誰かのあたたかい言葉など、心が柔らかくなるものに浸る時間を作ってみて。'
+    ];
+    var WEAK_TIP={
+      '火':'少なめなのは「火」のエレメント。小さな「やってみたい」を我慢せず試す、体を温める、明るい色を身につけるなど、情熱の火種を足すと全体のバランスが整いやすくなりそうです。',
+      '地':'少なめなのは「地」のエレメント。部屋の一角を整える、土や緑に触れる、温かいごはんをゆっくり食べるなど、足元を固める時間が心の土台を支えてくれそうです。',
+      '風':'少なめなのは「風」のエレメント。気持ちを言葉にしてみる、誰かと少しおしゃべりする、窓を開けて空気を入れ替えるなど、風通しを良くすると気持ちも軽くなりそうです。',
+      '水':'少なめなのは「水」のエレメント。ゆっくりお風呂に入る、好きな音楽でぼーっとする、泣ける・笑える作品に触れるなど、気持ちを流す時間が心にうるおいをくれそうです。'
+    };
+    var sList=document.getElementById('stressList');
+    if(sList){
+      sList.innerHTML='';
+      var cards=[
+        {tag:'🌟 星全体のバランスから',t:DOM_TIP[domEl].t,b:DOM_TIP[domEl].b},
+        {tag:'☽ 月星座 '+moon.name+' から',t:MOON_TIP[moon.id].t,b:MOON_TIP[moon.id].b},
+        {tag:'☉ 太陽星座 '+sun.name+' から',t:'「好き」の力で充電する',b:SUN_TIP[sun.id]},
+        {tag:'✨ バランスのひと工夫',t:'少なめの「'+weakEl+'」を、少しだけ足してみる',b:WEAK_TIP[weakEl]}
+      ];
+      cards.forEach(function(c){
+        var d=document.createElement('div'); d.className='stress-card';
+        var tg=document.createElement('span'); tg.className='s-tag'; tg.textContent=c.tag;
+        var h=document.createElement('h4'); h.textContent=c.t;
+        var p=document.createElement('p'); p.textContent=c.b;
+        d.appendChild(tg); d.appendChild(h); d.appendChild(p);
+        sList.appendChild(d);
+      });
+    }
+    /* --- 2027 peek --- */
+    var yIntro=document.getElementById('y27Intro');
+    if(yIntro&&document.getElementById('y27Cats')){
+      var rnd27=mulberry(hashStr(dateVal+'|2027|'+sunIdx+'|'+moon.id+'|'+domEl));
+      function pick27(arr){ return arr[Math.floor(rnd27()*arr.length)]; }
+      yIntro.textContent='太陽星座'+sun.name+'・月星座'+moon.name+'、そして「'+domEl+'」のエレメントが多めのあなたの星の配置から、2027年という一年をそっと覗き見してみます。';
+      var THEME27={
+        '火':{kw:'挑戦と種まき',title:'「まず始めてみる」が実を結びやすい、種まきの年',body:'火のエネルギーが多めのあなたにとって、2027年は「思い立ったら小さく始める」ことが追い風になりやすい一年になりそうです。大きな勝負よりも、小さな挑戦をいくつも重ねるほど、年末に振り返ったときの景色が変わっているかもしれません。'+sun.name+'らしい「'+sun.keywords[0]+'」を大切に進むのが合いそうです。'},
+        '地':{kw:'土台づくりと実り',title:'コツコツ積み上げたものが形になりやすい、実りの年',body:'地のエネルギーが多めのあなたにとって、2027年は土台づくりが実を結びやすい一年になりそうです。急な変化より、続けてきたことが評価されたり、暮らしの基盤が少しずつ整ったりする場面が増えるかもしれません。'+sun.name+'らしい「'+sun.keywords[0]+'」を軸に、焦らず進むのが合いそうです。'},
+        '風':{kw:'つながりと学び',title:'人とのつながりと新しい学びが広がりやすい、風の年',body:'風のエネルギーが多めのあなたにとって、2027年は出会いや情報が人生を動かしやすい一年になりそうです。気になる集まりに顔を出す、学び直しを始めるなど、「つながる・知る」行動が次の扉を開くかもしれません。'+sun.name+'らしい「'+sun.keywords[0]+'」を活かした軽やかな動きが合いそうです。'},
+        '水':{kw:'心の充実と深まる絆',title:'心の充実と、大切な人との絆が深まりやすい年',body:'水のエネルギーが多めのあなたにとって、2027年は「心が満たされること」を大切にするほど流れが整いやすい一年になりそうです。大切な人との時間が深まったり、好きな世界に浸る時間が自分を支えたりするかもしれません。'+sun.name+'らしい「'+sun.keywords[0]+'」を忘れずにいるのが合いそうです。'}
+      };
+      var th=THEME27[domEl];
+      document.getElementById('y27Kw').textContent='2027年のキーワード：'+th.kw;
+      document.getElementById('y27ThemeTitle').textContent=th.title;
+      document.getElementById('y27ThemeBody').textContent=th.body;
+      var WORK27={
+        '火':['新しい役割や挑戦の話が舞い込みやすい年になりそうです。最初の一歩の速さがあなたの持ち味なので、「まず引き受けて、走りながら整える」進め方が合いそうです。','前に出る場面が増えやすい年になりそうです。得意なことを言葉にして伝えるほど、任される範囲が広がっていくかもしれません。'],
+        '地':['積み上げてきた実務力や丁寧さが評価されやすい年になりそうです。派手さより「任せて安心」という信頼が、次のチャンスを連れてくるかもしれません。','土台を固める仕事で力を発揮しやすい年になりそうです。仕組みを整えたり、後輩を支えたりする役割が、あなたの価値を高めてくれそうです。'],
+        '風':['情報や人脈が仕事の追い風になりやすい年になりそうです。学び直しや発信、横のつながりを増やす行動が、思わぬオファーにつながるかもしれません。','複数のことを並行して進める力が活きやすい年になりそうです。興味の幅を仕事に翻訳できると、新しい役割が見えてきそうです。'],
+        '水':['人の気持ちに寄り添う場面で頼られやすい年になりそうです。サポートやケア、空気を読む力が、チームの中で静かに評価されていくかもしれません。','直感が仕事のヒントになりやすい年になりそうです。「なんとなく気になる」を放置せずメモしておくと、あとで答え合わせができるかもしれません。']
+      };
+      var LOVE27={
+        '火':['自分から素直に気持ちを伝える場面が、関係を動かしやすい年になりそうです。パートナーがいる人は一緒に新しい体験を、出会いを探す人は行動範囲を少し広げるのが合いそうです。','ドキドキするような展開が起きやすい年になりそうです。勢い任せになりすぎず、相手のペースも眺めながら進むと長続きしやすそうです。'],
+        '地':['穏やかで安心できる関係が育ちやすい年になりそうです。日常の小さな約束を大切にすることが、信頼を深める一番の近道かもしれません。','一緒に過ごす「暮らしの時間」が愛を深めやすい年になりそうです。美味しいものを分け合う、落ち着ける場所へ出かけるなど、五感で楽しむ時間が合いそうです。'],
+        '風':['会話の楽しさが恋を進めやすい年になりそうです。共通の話題や趣味の場が、出会いや関係の深まりの入口になるかもしれません。','友達のような距離感から始まる縁に恵まれやすい年になりそうです。まずは気軽なやり取りを続けることが、良い流れを作りそうです。'],
+        '水':['気持ちが通じ合う実感を持ちやすい年になりそうです。弱音や本音を少しずつ見せ合える相手との絆が、静かに深まっていくかもしれません。','共感し合える時間が愛を育てやすい年になりそうです。相手の気持ちを想像する優しさが、あなたの魅力をより引き立ててくれそうです。']
+      };
+      var MONEY27={
+        '火':['「経験への投資」が実りやすい年になりそうです。学びや挑戦に使ったお金が、あとから力になって返ってくるかもしれません。勢いの買い物だけは一晩寝かせるのがおすすめです。','稼ぐ意欲が高まりやすい年になりそうです。副業や新しい収入の種まきには良い流れですが、契約ごとは焦らず確認するのが合いそうです。'],
+        '地':['コツコツ型の資産づくりが進みやすい年になりそうです。積立や貯金の仕組みを一つ整えるだけでも、年末の安心感が変わってきそうです。','堅実さが実を結びやすい年になりそうです。大きな買い物は「長く使えるか」で選ぶと、満足度の高い一年になりそうです。'],
+        '風':['情報収集が金運の鍵になりやすい年になりそうです。気になる制度やお得な仕組みを調べる習慣が、小さな差を積み重ねてくれるかもしれません。','お金の使い方にアイデアが活きやすい年になりそうです。サブスクや固定費の見直しなど、「賢く軽くする」工夫が合いそうです。'],
+        '水':['「誰かのため・好きなもののため」の出費が心を満たしやすい年になりそうです。応援したい人や推しへの支出は、予算の範囲を決めて楽しむのが合いそうです。','直感で選んだものが当たりやすい反面、気分での買い物も増えやすい年になりそうです。「本当に欲しいか一晩考える」ルールが味方になりそうです。']
+      };
+      var CARE27={
+        '火':'元気の源は「適度に体を動かすこと」と「しっかり眠ること」。忙しくなりやすい時期ほど、予定を詰め込みすぎず、オフの日を先に確保しておくのが合いそうです。',
+        '地':'元気の源は「いつものリズムを守ること」。食事や睡眠の時間をなるべく一定に、温かいものを食べるなど、暮らしの土台を整えることが力になりそうです。',
+        '風':'元気の源は「頭を休ませること」。情報に触れ続ける日が続いたら、スマホを離れてぼーっとする時間を挟むのが合いそうです。軽い散歩も気分転換になりそうです。',
+        '水':'元気の源は「気持ちをため込まないこと」。お風呂や好きな音楽で一区切りつける、信頼できる人に少し話すなど、心のデトックスをこまめにするのが合いそうです。'
+      };
+      var cats27=[
+        {label:'💼 仕事・学び',text:pick27(WORK27[domEl])},
+        {label:'💗 恋愛・人間関係',text:pick27(LOVE27[sun.element])},
+        {label:'🪙 金運・お金',text:pick27(MONEY27[domEl])},
+        {label:'🌙 元気の保ち方',text:CARE27[moon.element]}
+      ];
+      var catBox=document.getElementById('y27Cats'); catBox.innerHTML='';
+      cats27.forEach(function(c){
+        var d=document.createElement('div'); d.className='mini';
+        var h=document.createElement('h4'); h.textContent=c.label;
+        var p=document.createElement('p'); p.style.color='var(--ink-soft)'; p.style.fontSize='.93rem'; p.textContent=c.text;
+        d.appendChild(h); d.appendChild(p); catBox.appendChild(d);
+      });
+      var startM=[3,4,5,6,7,8,9,10,11,12,1,2];
+      var tri=[sunIdx,(sunIdx+4)%12,(sunIdx+8)%12];
+      var months=[]; tri.forEach(function(ti){ var m=startM[ti]; if(months.indexOf(m)<0) months.push(m); });
+      months.sort(function(a,b){return a-b;});
+      document.getElementById('y27ChanceText').textContent='太陽が'+sun.name+'と同じ「'+sun.element+'」のエレメントの星座を巡る季節は、あなたの持ち味が伝わりやすく、物事が動きやすいとされる時期です。2027年は特に次の月ごろが、種まきやアピールに向いていそうです。';
+      var mBox=document.getElementById('y27Months'); mBox.innerHTML='';
+      months.forEach(function(m){
+        var s=document.createElement('span'); s.className='y27-month'; s.textContent='2027年 '+m+'月ごろ';
+        mBox.appendChild(s);
+      });
+    }
+  })();
+
   /* today's fortune (seeded by birthdate + today) */
   var now=new Date();
   var todayStr=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
@@ -1902,7 +2076,7 @@ function renderStarMbti(){
     var tend=mbtiTendency(e);
     var row=document.createElement('div'); row.className='sm-row';
     var nm=document.createElement('div'); nm.className='sm-name';
-    nm.textContent=(e.group==='jibun'?'👤 ':'👥 ')+(e.name?e.name+' さん':'あなた');
+    nm.textContent=(e.group==='jibun'?'👤 ':'👥 ')+(personHasName(e)?e.name+' さん':personDisplayName(e));
     var meta=document.createElement('div'); meta.className='sm-meta';
     meta.textContent='☉ '+(e.sunName||'―')+(e.moonName?' ／ ☽ '+e.moonName:'')+(e.ascName?' ／ ↑ '+e.ascName:'');
     var cmp=document.createElement('div'); cmp.className='sm-cmp';
@@ -1934,9 +2108,20 @@ function renderStarMbti(){
     listEl.appendChild(row);
   });
 }
+function personHasName(e){
+  return !!(e&&e.name&&String(e.name).trim());
+}
 function personDisplayName(e,fallback){
   var n=e&&e.name?String(e.name).trim():'';
-  return n||fallback;
+  if(n) return n;
+  /* 名前未入力の人は「あの人」「あなた」でまとめず、生年月日＋太陽星座で区別できる表示にする */
+  if(e&&e.y&&e.mo&&e.da){
+    var sg='';
+    if(e.sunName) sg=e.sunName;
+    else{ try{ sg=SIGN_INFO_R[sunIdxR(e.mo,e.da)].name; }catch(ignore){ sg=''; } }
+    return '名前未入力（'+e.y+'/'+e.mo+'/'+e.da+'生まれ'+(sg?'・'+sg:'')+'）';
+  }
+  return fallback||'名前未入力';
 }
 function openPairCompat(baseE,patE){
   $('cYourName').value=baseE.name||'';
@@ -1968,7 +2153,7 @@ function renderRanking(){
         var opt=document.createElement('option');
         opt.value=e.id;
         var signName=e.sunName||SIGN_INFO_R[sunIdxR(e.mo,e.da)].name;
-        opt.textContent=(e.group==='jibun'?'👤 じぶん':'👥 みんな')+'：'+personDisplayName(e,'あなた')+'（'+signName+' ・ '+e.y+'/'+e.mo+'/'+e.da+'）';
+        opt.textContent=(e.group==='jibun'?'👤 じぶん':'👥 みんな')+'：'+(personHasName(e)?(personDisplayName(e)+'（'+signName+' ・ '+e.y+'/'+e.mo+'/'+e.da+'）'):personDisplayName(e));
         if(base&&e.id===base.id) opt.selected=true;
         baseSel.appendChild(opt);
       });
@@ -1979,7 +2164,9 @@ function renderRanking(){
     if(base){
       var bSign=base.sunName||SIGN_INFO_R[sunIdxR(base.mo,base.da)].name;
       var bMoon=base.moonName||SIGN_INFO_R[moonIdxR(base.y,base.mo,base.da)].name;
-      baseInfo.textContent='基準：'+personDisplayName(base,'あなた')+' さん（'+(base.group==='jibun'?'👤 じぶん':'👥 みんな')+'）・ ☉ '+bSign+' ／ ☽ '+bMoon+' ・ '+base.y+'年'+base.mo+'月'+base.da+'日生まれ ― この人と、保存したほかの人全員との相性を計算します。';
+      baseInfo.textContent=personHasName(base)
+        ?'基準：'+base.name+' さん（'+(base.group==='jibun'?'👤 じぶん':'👥 みんな')+'）・ ☉ '+bSign+' ／ ☽ '+bMoon+' ・ '+base.y+'年'+base.mo+'月'+base.da+'日生まれ ― この人と、保存したほかの人全員との相性を計算します。'
+        :'基準：'+personDisplayName(base)+'（'+(base.group==='jibun'?'👤 じぶん':'👥 みんな')+'）・ ☉ '+bSign+' ／ ☽ '+bMoon+' ― この人と、保存したほかの人全員との相性を計算します。';
     }else{
       baseInfo.textContent='ホロスコープを占って保存すると、その人を基準にランキングが作れます。';
     }
@@ -1998,7 +2185,7 @@ function renderRanking(){
     if(summary) summary.style.display='none';
     if(emptyEl){
       emptyEl.style.display='block';
-      emptyEl.innerHTML='<b>あと1人以上、保存が必要です</b><br>'+personDisplayName(base,'あなた')+' さんのほかに、もう1人ホロスコープを保存すると相性ランキングがここに並びます ♥';
+      emptyEl.innerHTML='<b>あと1人以上、保存が必要です</b><br>'+(personHasName(base)?base.name+' さん':personDisplayName(base))+'のほかに、もう1人ホロスコープを保存すると相性ランキングがここに並びます ♥';
     }
     return;
   }
@@ -2202,7 +2389,7 @@ render();
 
 <script>
 (function(){
-  var APP_VERSION = "2026.12.10.1";
+  var APP_VERSION = "2026.12.10.2";
   var dirty = false;
   document.addEventListener('input', function(){ dirty = true; }, true);
   document.addEventListener('change', function(){ dirty = true; }, true);
