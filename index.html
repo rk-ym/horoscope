@@ -35,7 +35,7 @@
     }
   }
   html{scroll-behavior:smooth;font-size:15px}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.75;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.68;-webkit-text-size-adjust:100%}
   h1,h2,h3,p,ul,ol,figure{margin:0}
   ul{padding:0;list-style:none}
   button,input,select{font:inherit}
@@ -48,7 +48,7 @@
   .star.cross::after{width:2px;height:14px;border-radius:2px}
   @keyframes twinkle{0%,100%{opacity:.18;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
   @media (prefers-reduced-motion: reduce){.star{animation:none;opacity:.6} html{scroll-behavior:auto}}
-  .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:20px 16px 64px}
+  .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:18px 16px 52px}
   /* HERO */
   .hero{text-align:center;padding:14px 0 6px}
   .hero-img{width:100%;max-height:380px;object-fit:cover;object-position:center 38%;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow);display:block}
@@ -58,7 +58,7 @@
   .hero .lead{color:#c9c2e8;margin-top:10px;font-size:.98rem;max-width:560px;margin-left:auto;margin-right:auto}
   /* FORM */
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-  .form-card{margin-top:26px;padding:24px 20px}
+  .form-card{margin-top:22px;padding:20px 18px}
   .form-card h2{font-family:"Shippori Mincho",serif;font-size:1.3rem;display:flex;align-items:center;gap:10px}
   .form-card h2::before{content:"✦";color:var(--gold)}
   .form-note{color:var(--muted);font-size:.88rem;margin-top:6px}
@@ -67,7 +67,7 @@
   .field label.main{display:block;font-weight:900;font-size:.92rem;margin-bottom:7px}
   .field label.main .req{color:var(--pink);font-size:.75rem;border:1px solid currentColor;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
   .field label.main .opt{color:var(--muted);font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
-  .field input[type="date"],.field input[type="time"],.field input[type="text"],.field select{width:100%;box-sizing:border-box;background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:1rem}
+  .field input[type="date"],.field input[type="time"],.field input[type="text"],.field select{width:100%;box-sizing:border-box;background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
   .field input:focus,.field select:focus{outline:3px solid rgba(232,196,118,.45);outline-offset:1px;border-color:var(--gold)}
   .field input:disabled{opacity:.45}
   .hint{color:var(--muted);font-size:.8rem;margin-top:6px}
@@ -75,13 +75,13 @@
   .main-label .req{color:var(--pink);font-size:.75rem;border:1px solid currentColor;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
   .main-label .opt{color:var(--muted);font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
   .date-parts,.time-parts{display:flex;align-items:center;gap:6px}
-  .date-parts input,.time-parts input{text-align:center;font-size:1.05rem !important;letter-spacing:.04em;padding-left:6px !important;padding-right:6px !important}
+  .date-parts input,.time-parts input{text-align:center;font-size:16px !important;letter-spacing:.04em;padding-left:6px !important;padding-right:6px !important}
   .date-parts .y{flex:1.35}.date-parts .md{flex:1}
   .time-parts .hm{flex:1}
   .date-parts span,.time-parts span{color:var(--muted);font-weight:900;font-size:.88rem;flex:none}
   .date-parts input::placeholder,.time-parts input::placeholder{color:var(--muted);opacity:.55;font-size:.92rem}
   /* compat */
-  .compat-form-card{margin-top:22px;padding:24px 20px;border-color:rgba(242,184,198,.45)}
+  .compat-form-card{margin-top:18px;padding:20px 18px;border-color:rgba(242,184,198,.45)}
   .compat-form-card h2{font-family:"Shippori Mincho",serif;font-size:1.3rem;display:flex;align-items:center;gap:10px}
   .compat-form-card h2::before{content:"♥";color:var(--pink)}
   .person-box{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(232,196,118,.05)}
@@ -120,8 +120,8 @@
   .submit:active{transform:translateY(0)}
   .submit-row{display:flex;flex-direction:column;gap:12px;margin-top:22px}
   .submit-row .submit{margin-top:0}
-  .submit-save{background:linear-gradient(135deg,#f6cdd8,#f2b8c6 55%,#e8c476);color:#3a1030;box-shadow:0 10px 24px rgba(198,93,125,.30)}
-  input:not([type="checkbox"]),select,textarea{font-size:16px !important}
+  .submit-save{background:linear-gradient(135deg,#f6cdd8,#f2b8c6 55%,#e8c476);box-shadow:0 10px 24px rgba(242,184,198,.35)}
+  .submit-save:hover{box-shadow:0 14px 28px rgba(242,184,198,.45)}
   .error{display:none;margin-top:14px;background:rgba(198,93,125,.14);border:1px solid var(--pink);color:var(--pink);border-radius:12px;padding:10px 14px;font-weight:700;font-size:.9rem}
   .error.show{display:block}
   /* RESULT */
@@ -137,7 +137,7 @@
   .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
   .chip{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.82rem;font-weight:700;color:var(--ink-soft);background:rgba(232,196,118,.07)}
   .chip b{color:var(--gold)}
-  section.block{margin-top:22px;padding:24px 20px}
+  section.block{margin-top:18px;padding:20px 18px}
   section.block>h3{font-family:"Shippori Mincho",serif;font-size:1.22rem;display:flex;align-items:center;gap:10px;margin-bottom:12px}
   section.block>h3 .ic{color:var(--gold);font-size:1.05rem}
   section.block p{color:var(--ink-soft)}
@@ -266,7 +266,7 @@
   .save-btn:disabled{opacity:.55;cursor:default}
   .save-done{display:none;margin-top:10px;font-size:.88rem;font-weight:900;color:var(--mint)}
   .save-done.show{display:block}
-  .library-card{margin-top:30px;padding:24px 20px}
+  .library-card{margin-top:24px;padding:20px 18px}
   .library-card>h3{font-family:"Shippori Mincho",serif;font-size:1.3rem;display:flex;align-items:center;gap:10px}
   .library-card>h3::before{content:"✦";color:var(--gold)}
   .lib-tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
@@ -303,7 +303,7 @@
   .rank-base{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
   .rank-base label{display:block;font-weight:900;font-size:.85rem;margin-bottom:7px}
   .rank-base label .heart{color:var(--pink)}
-  .rank-base select{width:100%;box-sizing:border-box;background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:1rem}
+  .rank-base select{width:100%;box-sizing:border-box;background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
   .rank-base select:focus{outline:3px solid rgba(232,196,118,.45);outline-offset:1px;border-color:var(--gold)}
   .rank-base .base-info{color:var(--muted);font-size:.8rem;font-weight:700;margin-top:7px;line-height:1.6}
   .rank-summary{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
@@ -342,6 +342,18 @@
   .lib-msg{display:none;margin-top:12px;border-radius:12px;padding:10px 14px;font-weight:700;font-size:.88rem;background:rgba(168,216,200,.14);border:1px solid var(--mint);color:var(--mint)}
   .lib-msg.show{display:block}
   .lib-msg.err{background:rgba(198,93,125,.14);border-color:var(--pink);color:var(--pink)}
+  /* star x MBTI */
+  .mbti-pick{margin-top:14px}
+  .mbti-pick label{display:block;font-weight:900;font-size:.88rem;margin-bottom:7px}
+  .mbti-pick select{width:100%;box-sizing:border-box;background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
+  .mbti-pick select:focus{outline:3px solid rgba(232,196,118,.45);outline-offset:1px;border-color:var(--gold)}
+  .sm-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .sm-row{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+  .sm-row .sm-name{font-weight:900;font-size:.97rem}
+  .sm-row .sm-meta{color:var(--muted);font-size:.78rem;font-weight:700;margin-top:2px;line-height:1.55}
+  .sm-row .sm-cmp{margin-top:7px;font-size:.87rem;color:var(--ink-soft);line-height:1.65}
+  .sm-row .sm-cmp b{color:var(--gold)}
+  .sm-row .sm-match{display:block;margin-top:3px;font-weight:700}
   #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 18px);z-index:50;background:var(--gold);color:#231a05;font-weight:900;font-size:.9rem;border-radius:999px;padding:11px 20px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:88vw;text-align:center}
   #toast.show{opacity:1}
   footer{position:relative;z-index:1;text-align:center;color:#a7a3c7;font-size:.78rem;padding:0 16px 30px;max-width:720px;margin:0 auto}
@@ -359,6 +371,7 @@
     <p class="lead">生年月日を手入力するだけで、太陽星座・月星座、そして出生時間と地域が分かればアセンダントまで。生まれた瞬間の星の地図＝ホロスコープから、あなたの性格と運勢を読み解きます。気になるあの人との相性診断も、下のフォームからどうぞ♥</p>
     <a class="guide-anchor" href="#beginnerGuide">🔰 占星術が初めての方へ <span>ハウス・星の意味をやさしく解説 ↓</span></a>
     <a class="guide-anchor" href="#librarySection">📚 保存した占い <span>ほしぞら手帳を見る ↓</span></a>
+    <a class="guide-anchor" href="#mbtiGuide">🧭 星×MBTI <span>対応表を見る ↓</span></a>
   </header>
 
   <form class="card form-card" id="form" novalidate>
@@ -425,6 +438,29 @@
             <input type="text" inputmode="numeric" pattern="[0-9]*" class="md" id="cYourDay" placeholder="15" maxlength="2" aria-label="あなたの生まれた日" /><span>日</span>
           </div>
         </div>
+        <div class="field" style="margin-top:14px">
+          <label class="main" for="cYourMbti">あなたのMBTI<span class="opt">任意</span></label>
+          <select id="cYourMbti">
+            <option value="">未設定（分からない）</option>
+            <option value="INTJ">INTJ（建築家）</option>
+            <option value="INTP">INTP（論理学者）</option>
+            <option value="ENTJ">ENTJ（指揮官）</option>
+            <option value="ENTP">ENTP（討論者）</option>
+            <option value="INFJ">INFJ（提唱者）</option>
+            <option value="INFP">INFP（仲介者）</option>
+            <option value="ENFJ">ENFJ（主人公）</option>
+            <option value="ENFP">ENFP（運動家）</option>
+            <option value="ISTJ">ISTJ（管理者）</option>
+            <option value="ISFJ">ISFJ（擁護者）</option>
+            <option value="ESTJ">ESTJ（幹部）</option>
+            <option value="ESFJ">ESFJ（領事）</option>
+            <option value="ISTP">ISTP（巨匠）</option>
+            <option value="ISFP">ISFP（冒険家）</option>
+            <option value="ESTP">ESTP（起業家）</option>
+            <option value="ESFP">ESFP（エンターテイナー）</option>
+          </select>
+          <p class="hint">分かっていたら選んでね。2人分そろうと、MBTIの相性も並べて出ます。</p>
+        </div>
       </div>
       <div class="person-box">
         <h3>☽ あの人 <span class="badge">PARTNER</span></h3>
@@ -439,6 +475,29 @@
             <input type="text" inputmode="numeric" pattern="[0-9]*" class="md" id="cPartnerMonth" placeholder="02" maxlength="2" aria-label="あの人の生まれた月" /><span>月</span>
             <input type="text" inputmode="numeric" pattern="[0-9]*" class="md" id="cPartnerDay" placeholder="10" maxlength="2" aria-label="あの人の生まれた日" /><span>日</span>
           </div>
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label class="main" for="cPartnerMbti">あの人のMBTI<span class="opt">任意</span></label>
+          <select id="cPartnerMbti">
+            <option value="">未設定（分からない）</option>
+            <option value="INTJ">INTJ（建築家）</option>
+            <option value="INTP">INTP（論理学者）</option>
+            <option value="ENTJ">ENTJ（指揮官）</option>
+            <option value="ENTP">ENTP（討論者）</option>
+            <option value="INFJ">INFJ（提唱者）</option>
+            <option value="INFP">INFP（仲介者）</option>
+            <option value="ENFJ">ENFJ（主人公）</option>
+            <option value="ENFP">ENFP（運動家）</option>
+            <option value="ISTJ">ISTJ（管理者）</option>
+            <option value="ISFJ">ISFJ（擁護者）</option>
+            <option value="ESTJ">ESTJ（幹部）</option>
+            <option value="ESFJ">ESFJ（領事）</option>
+            <option value="ISTP">ISTP（巨匠）</option>
+            <option value="ISFP">ISFP（冒険家）</option>
+            <option value="ESTP">ESTP（起業家）</option>
+            <option value="ESFP">ESFP（エンターテイナー）</option>
+          </select>
+          <p class="hint">相手のタイプが分かっていたら選んでね。</p>
         </div>
       </div>
     </div>
@@ -463,6 +522,12 @@
       <h3><span class="ic">♥</span>各方面の相性</h3>
       <p>方面ごとに、どこが合いやすくて、どこで歩み寄るともっと良くなるかを見ていきます。</p>
       <div class="cat-grid" id="crCats"></div>
+    </section>
+    <section class="card block" id="mbtiCompatBlock" style="display:none">
+      <h3><span class="ic">🧭</span>MBTIの相性 ― 星とは別の物差しで</h3>
+      <p id="mbtiCompatIntro"></p>
+      <div class="cat-grid" id="mbtiCompatAxes"></div>
+      <div class="mini" style="margin-top:16px"><h4>🔮 2人のタイプから見た一言</h4><p id="mbtiCompatOverall" style="color:var(--ink-soft);font-size:.93rem"></p></div>
     </section>
     <section class="card block">
       <h3><span class="ic">✦</span>2人の関係の深読み</h3>
@@ -561,6 +626,29 @@
         <button type="button" data-save-group="jibun" data-for="natal" aria-pressed="true">👤 じぶん</button>
         <button type="button" data-save-group="minna" data-for="natal" aria-pressed="false">👥 みんな</button>
       </div>
+      <div class="mbti-pick">
+        <label for="natalMbti">🧭 この人のMBTI<span style="color:var(--muted);font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px">任意</span></label>
+        <select id="natalMbti">
+          <option value="">未設定（分からない・あとでOK）</option>
+          <option value="INTJ">INTJ（建築家）</option>
+          <option value="INTP">INTP（論理学者）</option>
+          <option value="ENTJ">ENTJ（指揮官）</option>
+          <option value="ENTP">ENTP（討論者）</option>
+          <option value="INFJ">INFJ（提唱者）</option>
+          <option value="INFP">INFP（仲介者）</option>
+          <option value="ENFJ">ENFJ（主人公）</option>
+          <option value="ENFP">ENFP（運動家）</option>
+          <option value="ISTJ">ISTJ（管理者）</option>
+          <option value="ISFJ">ISFJ（擁護者）</option>
+          <option value="ESTJ">ESTJ（幹部）</option>
+          <option value="ESFJ">ESFJ（領事）</option>
+          <option value="ISTP">ISTP（巨匠）</option>
+          <option value="ISFP">ISFP（冒険家）</option>
+          <option value="ESTP">ESTP（起業家）</option>
+          <option value="ESFP">ESFP（エンターテイナー）</option>
+        </select>
+        <p class="hint">選んで保存すると、手帳で「星が示すMBTI傾向」と並べて見比べられます（未設定でも保存できます）。</p>
+      </div>
       <button class="save-btn" type="button" id="natalSaveBtn">✦ この占いを保存する</button>
       <p class="save-done" id="natalSaveDone" role="status"></p>
     </section>
@@ -577,6 +665,22 @@
     </div>
     <div class="lib-list" id="libList"></div>
     <div class="lib-empty" id="libEmpty">まだ保存した占いがありません。<br>占ったあと、結果の下にある「この占いを保存する」ボタンから登録できます 🌙</div>
+
+    <!-- STAR x MBTI : saved horoscopes with registered MBTI vs star-indicated tendency -->
+    <div class="ranking-box" id="starMbtiBox" aria-label="星とMBTIの一覧">
+      <div class="ranking-head">
+        <div>
+          <h4>🌟 星 × MBTI 一覧</h4>
+          <p>保存したホロスコープの星の偏り（エレメントとクオリティ）から「星が示すMBTI傾向」を4指標で推定し、登録したMBTIと並べた一覧です。星とMBTI、2つの物差しでその人を眺めてみてね。対応の考え方は下の<a href="#mbtiGuide" style="color:var(--gold);font-weight:900">星とMBTIの対応表</a>へ。</p>
+        </div>
+        <span class="ranking-badge" id="smBadge">0人</span>
+      </div>
+      <div class="sm-list" id="smList"></div>
+      <div class="rank-empty" id="smEmpty">
+        <b>まだ一覧を作れません</b><br>
+        ホロスコープを保存すると、ここに星×MBTIの組み合わせが並びます 🧭
+      </div>
+    </div>
 
     <!-- COMPAT RANKING : jibun x minna, computed from saved horoscopes -->
     <div class="ranking-box" id="rankingBox" aria-label="じぶんとみんなの相性ランキング">
@@ -617,6 +721,19 @@
     </div>
   </section>
   <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- STAR x MBTI GUIDE -->
+  <section class="card block" id="mbtiGuide" style="margin-top:34px">
+    <h3><span class="ic">🧭</span>星とMBTIの対応表 ― 4つの指標を星で眺めると</h3>
+    <p>MBTIの4指標と占星術には、人の眺め方に似たところがあります。ほしぞら手帳では、10天体がどの星座に集まっているか（エレメントとクオリティの偏り）から、「星が示すMBTI傾向」を次の考え方で推定しています。</p>
+    <div class="term-grid">
+      <div class="term-item"><b>E 外向 ／ I 内向 ― エネルギーの向き</b><p>火と風のエレメントが多いと、外の世界や人との関わりで元気が出る外向（E）寄り。地と水が多いと、自分の内側や落ち着いた環境で充電する内向（I）寄りと見ます。太陽や月がどのエレメントにあるかも手がかりです。</p></div>
+      <div class="term-item"><b>S 感覚 ／ N 直感 ― 情報の受け取り方</b><p>地のエレメントや不動宮の「確かさ・続ける力」が強いと、五感と事実を大切にする感覚（S）寄り。火・風のひらめきや柔軟宮の変化への強さが目立つと、可能性や意味を読む直感（N）寄りと見ます。</p></div>
+      <div class="term-item"><b>T 思考 ／ F 感情 ― 判断のし方</b><p>風の論理と地の実務感が強いと、筋道と根拠で判断する思考（T）寄り。水の共感と火の情熱が強いと、気持ちと「大切にしたい価値」で判断する感情（F）寄りと見ます。</p></div>
+      <div class="term-item"><b>J 判断 ／ P 知覚 ― 進め方</b><p>活動宮・不動宮の「決める・保つ」力が強いと、計画を立ててきっちり進める判断（J）寄り。柔軟宮の「合わせる・乗り換える」力が強いと、流れに合わせて動く知覚（P）寄りと見ます。</p></div>
+    </div>
+    <div class="callout"><p>🌙 これは占星術とMBTIを並べて眺めるための、遊び心の目安です。正式なMBTI診断の結果とは別物として、「星から見るとこんな一面もありそう」と楽しむくらいがちょうどいい距離感。登録したMBTIと星の傾向が違っても間違いではなく、「表の顔と星の顔の違い」として味わってみてください。</p></div>
+  </section>
 
   <!-- BEGINNER GUIDE -->
   <div class="beginner-guide" id="beginnerGuide">
@@ -1141,11 +1258,11 @@ var fortuneMsgs=[
 var luckyItems=["お気に入りのハンカチ","星モチーフのアクセサリー","温かいハーブティー","小さなノートとペン","香りの良いハンドクリーム","月モチーフのキーホルダー","読みかけの本","クリアな水晶の置物"];
 var luckyActions=["朝、窓を開けて深呼吸する","机の上を5分だけ片づける","ありがとうを声に出して言う","好きな曲を1曲じっくり聴く","空を見上げて月を探す","誰かに小さな親切をする"];
 
-var castSaveFlag=false;
-document.getElementById('castSaveBtn').addEventListener('click',function(){castSaveFlag=true;});
+var castAndSave=false;
+document.getElementById('castSaveBtn').addEventListener('click',function(){castAndSave=true;});
 document.getElementById('form').addEventListener('submit',function(ev){
   ev.preventDefault();
-  var wantSave=castSaveFlag; castSaveFlag=false;
+  var doSave=castAndSave; castAndSave=false;
   var err=document.getElementById('error'); err.className='error'; err.textContent='';
   var parsed=readYMD('birthYear','birthMonth','birthDay');
   if(!parsed){ err.textContent='生年月日を、年・月・日すべて入力してください 🌙'; err.className='error show'; document.getElementById('birthYear').focus(); return; }
@@ -1219,6 +1336,12 @@ document.getElementById('form').addEventListener('submit',function(ev){
   }
 
   buildChart(bodies,hasTime?ascLon:null,hasTime?mcLon:null,hasTime?houseCusps:null);
+
+  /* element / quality balance across all 10 bodies — the library script reads this
+     from the result element when saving, to estimate the "star-indicated MBTI tendency" */
+  var statE={'火':0,'地':0,'風':0,'水':0}, statQ={'活動宮':0,'不動宮':0,'柔軟宮':0};
+  bodies.forEach(function(b){ var sg=signFromLon(b.lon); statE[sg.element]++; statQ[sg.quality]++; });
+  document.getElementById('result').dataset.stats=JSON.stringify({e:statE,q:statQ});
 
   /* beginner-friendly dynamic explanation */
   (function(){
@@ -1326,7 +1449,7 @@ document.getElementById('form').addEventListener('submit',function(ev){
   for(var gi=0;gi<12;gi++){document.getElementById('cell-'+gi).classList.toggle('me',gi===sunIdx);}
   var res=document.getElementById('result'); res.className='show';
   res.scrollIntoView({behavior:'smooth',block:'start'});
-  if(wantSave){document.getElementById('natalSaveBtn').click();}
+  if(doSave){ var sb=document.getElementById('natalSaveBtn'); if(sb) sb.click(); }
 });
 document.getElementById('againBtn').addEventListener('click',function(){
   document.getElementById('form').scrollIntoView({behavior:'smooth',block:'start'});
@@ -1429,6 +1552,45 @@ document.getElementById('compatForm').addEventListener('submit',function(ev){
   var g=document.getElementById('crGood'); g.innerHTML=''; good.forEach(function(t){var li=document.createElement('li');li.textContent=t;g.appendChild(li);});
   var cb=document.getElementById('crCare'); cb.innerHTML=''; care.forEach(function(t){var li=document.createElement('li');li.textContent=t;cb.appendChild(li);});
   document.getElementById('crAdvice').textContent='おすすめは、2人の星座のラッキーカラー（あなた：'+youSign.colorName+'／'+patName+'さん：'+patSign.colorName+'）を意識した小さな贈り物やデート。'+(total>=78?'相性の良さを当たり前にせず、「ありがとう」を言葉にし続けると、この関係はもっと強くなります。':'相性は点数で決まるものではありません。違いを知った上で歩み寄れる2人は、点数以上の関係を育てていけます。まずは相手の好きなことを一つ、一緒に体験してみてください。');
+  /* MBTI compatibility (shown only when both types are picked) */
+  var mbBlock=document.getElementById('mbtiCompatBlock');
+  var mbSelA=document.getElementById('cYourMbti'), mbSelB=document.getElementById('cPartnerMbti');
+  var mbA=mbSelA?mbSelA.value:'', mbB=mbSelB?mbSelB.value:'';
+  if(mbBlock&&mbA&&mbB){
+    function mbNick(sel,code){ var o=sel.options[sel.selectedIndex]; var t=o?o.textContent:code; var m=t.match(/（(.+?)）/); return m?m[1]:''; }
+    var nickA=mbNick(mbSelA,mbA), nickB=mbNick(mbSelB,mbB);
+    document.getElementById('mbtiCompatIntro').textContent='あなたは '+mbA+(nickA?'（'+nickA+'）':'')+'、'+patName+'さんは '+mbB+(nickB?'（'+nickB+'）':'')+'。星の相性とは別の物差しで、4つの指標それぞれの組み合わせを見てみます。';
+    var AXES=[
+      {label:'🌍 エネルギーの向き（E／I）',sameE:'2人とも外向タイプ。一緒に行動したり人と会ったりする場面でエネルギーが湧く同士です。予定を詰め込みすぎて2人とも疲れてしまう、なんてことも。',sameI:'2人とも内向タイプ。静かな時間や少人数の心地よさを共有できる同士。誘い合わなくても、同じ空間にいるだけで落ち着ける関係です。',diff:'外向×内向の組み合わせ。外の世界へ連れ出してくれる人と、落ち着ける居場所を作ってくれる人。ペースの違いを認め合えると、世界の広さと深さを両方楽しめます。'},
+      {label:'👀 情報の受け取り方（S／N）',sameS:'2人とも感覚タイプ。体験や事実を大切にする同士で、計画も現実的。具体的な話がかみ合いやすく、一緒に何かを作る・味わう時間が宝物になります。',sameN:'2人とも直感タイプ。アイデアや可能性の話で盛り上がれる同士。夢が膨らむ分、地に足のついた段取り役を交代で担うと◎。',diff:'感覚×直感の組み合わせ。今ここを大切にする人と、未来の可能性を見る人。見ている景色が違うからこそ、教え合えることがたくさんあります。'},
+      {label:'⚖️ 判断のし方（T／F）',sameT:'2人とも思考タイプ。物事を筋道立てて考える同士で、話し合いで結論を出せる関係。ただし気持ちの置き去りには注意。たまには感情も言葉にしてみて。',sameF:'2人とも感情タイプ。相手の気持ちを思いやれる同士で、共感し合える関係。決めごとを先延ばしにしやすいので、大事な決断の日だけは先に決めておくと安心です。',diff:'思考×感情の組み合わせ。理屈で整理する人と、気持ちを大切にする人。意見が食い違ったときほど、相手の物差しを知るチャンスです。'},
+      {label:'🧭 進め方（J／P）',sameJ:'2人とも判断タイプ。計画的で、決めたことをきちんと進める同士。予定通りの安心感を共有できます。たまの予定変更も笑い飛ばせると、もっと楽になります。',sameP:'2人とも知覚タイプ。柔軟で、その場の流れを楽しめる同士。締め切りや予約など「決めなきゃいけないこと」だけは早めに押さえておくと安心です。',diff:'判断×知覚の組み合わせ。計画を立てる人と、流れに乗る人。役割分担ができると最強のタッグに。相手のやり方を「堅い」「雑」で片付けないのがコツです。'}
+    ];
+    var axisBox=document.getElementById('mbtiCompatAxes'); axisBox.innerHTML='';
+    var matchCount=0;
+    AXES.forEach(function(ax,ai){
+      var la=mbA.charAt(ai), lb=mbB.charAt(ai), same=la===lb;
+      if(same)matchCount++;
+      var txt;
+      if(same){ txt=(ai===0?(la==='E'?ax.sameE:ax.sameI):ai===1?(la==='S'?ax.sameS:ax.sameN):ai===2?(la==='T'?ax.sameT:ax.sameF):(la==='J'?ax.sameJ:ax.sameP)); }
+      else{ txt=ax.diff; }
+      var d=document.createElement('div'); d.className='cat-card';
+      d.innerHTML='<div class="cat-top"><span class="ct"></span><span class="cv"></span></div><p style="margin-top:8px"></p>';
+      d.querySelector('.ct').textContent=ax.label;
+      d.querySelector('.cv').textContent=la+' × '+lb+(same?'（同じ）':'（違い）');
+      d.querySelector('p').textContent=txt;
+      axisBox.appendChild(d);
+    });
+    var overall= matchCount===4?'4つの指標がすべて同じ、価値観のツインのような組み合わせ。分かり合える速さは抜群です。似すぎて刺激が足りなくなったら、2人で新しい挑戦をしてみて。'
+      : matchCount===3?'4指標中3つが同じ。基本の波長が合っていて、違う1つが良いスパイスになる組み合わせです。'
+      : matchCount===2?'半分が同じで半分が違う、バランス型の組み合わせ。共通点が土台になり、違いが2人の世界を広げてくれます。'
+      : matchCount===1?'重なるのは1つだけ。でもその1つが2人を繋ぐ大事な共通言語になります。違いの多さは、そのまま学びの多さです。'
+      : '4指標すべてが正反対。自分にないものを相手が持っている、補い合いの組み合わせです。最初は戸惑っても、理解し合えたときの化学反応は大きいはず。';
+    document.getElementById('mbtiCompatOverall').textContent='一致した指標は4つ中 '+matchCount+' つ。'+overall+' 星の相性とMBTIの相性、2つの物差しで違う顔が見えたら、その違いも2人らしさとして楽しんでね。';
+    mbBlock.style.display='block';
+  }else if(mbBlock){
+    mbBlock.style.display='none';
+  }
   var res=document.getElementById('compatResult'); res.className='show';
   res.scrollIntoView({behavior:'smooth',block:'start'});
 });
@@ -1496,6 +1658,9 @@ function readNatal(){
   var placeIdx=$('birthplace').value;
   var placeName='';
   if(placeIdx!==''){var opt=$('birthplace').options[$('birthplace').selectedIndex];placeName=opt?opt.textContent.trim():'';}
+  var stats=null;
+  try{ var rawStats=document.getElementById('result').dataset.stats; if(rawStats) stats=JSON.parse(rawStats); }catch(e2){ stats=null; }
+  var mbtiSel=$('natalMbti');
   return {
     type:'natal',
     name:$('name').value.trim(),
@@ -1505,7 +1670,9 @@ function readNatal(){
     mm:hasTime?($('birthMinute').value.trim()===''?0:+$('birthMinute').value):0,
     placeIdx:placeIdx,placeName:placeName,
     sunName:sun,moonName:moon,ascName:asc,
-    catchText:$('rCatch').textContent.trim()
+    catchText:$('rCatch').textContent.trim(),
+    mbti:mbtiSel?mbtiSel.value:'',
+    stats:stats
   };
 }
 function readCompat(){
@@ -1522,7 +1689,9 @@ function readCompat(){
     youSign:signOf(0),patSign:signOf(1),
     score:$('crPct').textContent.trim(),
     verdict:$('crVerdict').textContent.trim(),
-    summary:$('crSummary').textContent.trim()
+    summary:$('crSummary').textContent.trim(),
+    youMbti:$('cYourMbti')?$('cYourMbti').value:'',
+    patMbti:$('cPartnerMbti')?$('cPartnerMbti').value:''
   };
 }
 function dedupeKey(e){
@@ -1565,11 +1734,14 @@ function openEntry(e){
     if(e.hasTime){$('birthHour').value=e.hh;$('birthMinute').value=pad2(e.mm||0);}
     $('birthplace').value=(e.placeIdx!=null&&e.placeIdx!=='')?String(e.placeIdx):'';
     submitForm($('form'));
+    if($('natalMbti'))$('natalMbti').value=e.mbti||'';
   }else{
     $('cYourName').value=e.youName==='あなた'?'':e.youName;
     $('cPartnerName').value=e.patName==='あの人'?'':e.patName;
     $('cYourYear').value=e.you.y;$('cYourMonth').value=e.you.mo;$('cYourDay').value=e.you.da;
     $('cPartnerYear').value=e.pat.y;$('cPartnerMonth').value=e.pat.mo;$('cPartnerDay').value=e.pat.da;
+    if($('cYourMbti'))$('cYourMbti').value=e.youMbti||'';
+    if($('cPartnerMbti'))$('cPartnerMbti').value=e.patMbti||'';
     submitForm($('compatForm'));
   }
 }
@@ -1669,6 +1841,88 @@ function computePairCompat(youE,patE){
 }
 function starsFor(score){
   var n=Math.round(score/20); var s=''; for(var i=0;i<5;i++) s+=i<n?'★':'☆'; return s;
+}
+/* ---------- star x MBTI ---------- */
+var MBTI_NICK={'INTJ':'建築家','INTP':'論理学者','ENTJ':'指揮官','ENTP':'討論者','INFJ':'提唱者','INFP':'仲介者','ENFJ':'主人公','ENFP':'運動家','ISTJ':'管理者','ISFJ':'擁護者','ESTJ':'幹部','ESFJ':'領事','ISTP':'巨匠','ISFP':'冒険家','ESTP':'起業家','ESFP':'エンターテイナー'};
+function signInfoByName(name){
+  if(!name)return null;
+  for(var i=0;i<SIGN_INFO_R.length;i++){ if(SIGN_INFO_R[i].name===name) return SIGN_INFO_R[i]; }
+  return null;
+}
+/* Estimate a 4-letter MBTI tendency from the chart's element / quality balance.
+   Uses the 10-body distribution saved with the entry; older entries fall back to
+   their sun / moon / ascendant signs. A playful guide, not a diagnosis. */
+function mbtiTendency(e){
+  var sunI=signInfoByName(e.sunName);
+  if(!sunI) return null;
+  var el=null,q=null;
+  if(e.stats&&e.stats.e&&e.stats.q){ el=e.stats.e; q=e.stats.q; }
+  if(!el){
+    el={'火':0,'地':0,'風':0,'水':0}; q={'活動宮':0,'不動宮':0,'柔軟宮':0};
+    [e.sunName,e.moonName,e.ascName].forEach(function(nm){
+      var si=signInfoByName(nm); if(si){ el[si.element]++; q[si.quality]++; }
+    });
+  }
+  function n(o,k){ return o&&o[k]?o[k]:0; }
+  function pick(a,b,tieFirst){ return a>b?0:(a<b?1:(tieFirst?0:1)); }
+  var ei=pick(n(el,'火')+n(el,'風'), n(el,'地')+n(el,'水'), sunI.element==='火'||sunI.element==='風');
+  var sn=pick(n(el,'地')*2+n(q,'不動宮')+n(el,'水'), n(el,'火')+n(el,'風')*2+n(q,'柔軟宮'), sunI.element==='地'||sunI.element==='水');
+  var tf=pick(n(el,'風')*2+n(el,'地'), n(el,'水')*2+n(el,'火'), sunI.element==='風'||sunI.element==='地');
+  var jp=pick(n(q,'活動宮')+n(q,'不動宮')+n(el,'地'), n(q,'柔軟宮')*2+n(el,'風'), sunI.quality!=='柔軟宮');
+  return {code:(ei===0?'E':'I')+(sn===0?'S':'N')+(tf===0?'T':'F')+(jp===0?'J':'P')};
+}
+function mbtiMatch(a,b){
+  if(!a||!b) return -1;
+  var c=0; for(var i=0;i<4;i++){ if(a.charAt(i)===b.charAt(i)) c++; }
+  return c;
+}
+function renderStarMbti(){
+  var listEl=$('smList'); if(!listEl) return;
+  var emptyEl=$('smEmpty'), badge=$('smBadge');
+  var natals=entries.filter(function(e){return e.type==='natal';});
+  natals.sort(function(a,b){
+    if(a.group===b.group) return String(b.savedAt||'').localeCompare(String(a.savedAt||''));
+    return a.group==='jibun'?-1:1;
+  });
+  if(badge) badge.textContent=natals.length+'人';
+  listEl.innerHTML='';
+  if(!natals.length){ if(emptyEl) emptyEl.style.display='block'; return; }
+  if(emptyEl) emptyEl.style.display='none';
+  natals.forEach(function(e){
+    var tend=mbtiTendency(e);
+    var row=document.createElement('div'); row.className='sm-row';
+    var nm=document.createElement('div'); nm.className='sm-name';
+    nm.textContent=(e.group==='jibun'?'👤 ':'👥 ')+(e.name?e.name+' さん':'あなた');
+    var meta=document.createElement('div'); meta.className='sm-meta';
+    meta.textContent='☉ '+(e.sunName||'―')+(e.moonName?' ／ ☽ '+e.moonName:'')+(e.ascName?' ／ ↑ '+e.ascName:'');
+    var cmp=document.createElement('div'); cmp.className='sm-cmp';
+    var line=document.createElement('span');
+    line.appendChild(document.createTextNode('登録MBTI：'));
+    if(e.mbti){
+      var b1=document.createElement('b'); b1.textContent=e.mbti; line.appendChild(b1);
+      if(MBTI_NICK[e.mbti]) line.appendChild(document.createTextNode('（'+MBTI_NICK[e.mbti]+'）'));
+    }else{
+      line.appendChild(document.createTextNode('未登録'));
+    }
+    if(tend){
+      line.appendChild(document.createTextNode('　／　星の傾向：'));
+      var b2=document.createElement('b'); b2.textContent=tend.code; line.appendChild(b2);
+      if(MBTI_NICK[tend.code]) line.appendChild(document.createTextNode('（'+MBTI_NICK[tend.code]+'）'));
+    }
+    cmp.appendChild(line);
+    if(e.mbti&&tend){
+      var m=mbtiMatch(e.mbti,tend.code);
+      var mm=document.createElement('span'); mm.className='sm-match';
+      mm.textContent='一致度：4指標中 '+m+' つ一致'+(m===4?' ― 星とMBTIがぴったり同じ方向を向いています！':m===3?' ― かなり近い見立てです':m===2?' ― 半分一致。違う部分に、その人らしい奥行きがありそうです':' ― 星とMBTIで違う顔が見えるタイプ。どちらもその人らしさです');
+      cmp.appendChild(mm);
+    }else if(tend&&!e.mbti){
+      var hint=document.createElement('span'); hint.className='sm-match';
+      hint.textContent='MBTIが分かったら、結果の保存欄で選んで保存し直すと一致度が見られます';
+      cmp.appendChild(hint);
+    }
+    row.appendChild(nm); row.appendChild(meta); row.appendChild(cmp);
+    listEl.appendChild(row);
+  });
 }
 function personDisplayName(e,fallback){
   var n=e&&e.name?String(e.name).trim():'';
@@ -1806,7 +2060,13 @@ function render(){
     var tags=document.createElement('div');tags.className='tags';
     var g=document.createElement('span');g.className='tag-g';g.textContent=e.group==='jibun'?'👤 じぶん':'👥 みんな';
     var t=document.createElement('span');t.className='tag-t';t.textContent=e.type==='natal'?'✦ ホロスコープ':'♥ 相性診断';
-    tags.appendChild(g);tags.appendChild(t);card.appendChild(tags);
+    tags.appendChild(g);tags.appendChild(t);
+    if(e.type==='natal'&&e.mbti){
+      var mt=document.createElement('span');mt.className='tag-t';
+      mt.textContent='🧭 MBTI '+e.mbti+(MBTI_NICK[e.mbti]?'（'+MBTI_NICK[e.mbti]+'）':'');
+      tags.appendChild(mt);
+    }
+    card.appendChild(tags);
     var h=document.createElement('h4');
     var meta=document.createElement('div');meta.className='meta';
     var sum=document.createElement('p');sum.className='sum';
@@ -1817,9 +2077,20 @@ function render(){
     }else{
       h.textContent=(e.youName||'あなた')+' × '+(e.patName||'あの人');
       meta.textContent=(e.you?e.you.y+'/'+e.you.mo+'/'+e.you.da:'')+' × '+(e.pat?e.pat.y+'/'+e.pat.mo+'/'+e.pat.da:'')+' ／ '+fmtSaved(e.savedAt);
-      sum.textContent='相性 '+(e.score||'')+'点 '+(e.verdict||'')+((e.youSign||e.patSign)?'（'+e.youSign+' × '+e.patSign+'）':'');
+      sum.textContent='相性 '+(e.score||'')+'点 '+(e.verdict||'')+((e.youSign||e.patSign)?'（'+e.youSign+' × '+e.patSign+'）':'')+((e.youMbti&&e.patMbti)?'　🧭 MBTI：'+e.youMbti+' × '+e.patMbti:'');
     }
     card.appendChild(h);card.appendChild(meta);card.appendChild(sum);
+    if(e.type==='natal'){
+      var tend=mbtiTendency(e);
+      if(tend){
+        var tl=document.createElement('p');tl.className='sum';
+        var tt='🌟 星が示すMBTI傾向：'+tend.code+(MBTI_NICK[tend.code]?'（'+MBTI_NICK[tend.code]+'）':'');
+        if(e.mbti){ tt+=' ― 登録MBTIと4指標中'+mbtiMatch(e.mbti,tend.code)+'つ一致'; }
+        else{ tt+=' ― MBTIが分かったら、保存し直すときに選んで比べてみてね'; }
+        tl.textContent=tt;
+        card.appendChild(tl);
+      }
+    }
     var acts=document.createElement('div');acts.className='acts';
     var openB=document.createElement('button');openB.type='button';openB.className='open-btn';openB.textContent='結果を開く';
     openB.addEventListener('click',function(){openEntry(e);});
@@ -1843,6 +2114,7 @@ function render(){
     list.appendChild(card);
   });
   renderRanking();
+  renderStarMbti();
 }
 (function(){
   var sel=$('rankBaseSelect');
@@ -1919,7 +2191,7 @@ render();
 
 <script>
 (function(){
-  var APP_VERSION = "2026.12.09.6";
+  var APP_VERSION = "2026.12.09.7";
   var dirty = false;
   document.addEventListener('input', function(){ dirty = true; }, true);
   document.addEventListener('change', function(){ dirty = true; }, true);
