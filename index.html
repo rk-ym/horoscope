@@ -34,7 +34,7 @@
       --shadow:0 18px 36px rgba(10,12,40,.28);
     }
   }
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;font-size:15px}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.75;-webkit-text-size-adjust:100%}
   h1,h2,h3,p,ul,ol,figure{margin:0}
   ul{padding:0;list-style:none}
@@ -118,6 +118,9 @@
   .submit{width:100%;margin-top:22px;border:none;cursor:pointer;border-radius:999px;padding:15px 20px;font-weight:900;font-size:1.08rem;letter-spacing:.06em;color:#231a05;background:linear-gradient(135deg,#f6dd9a,#e8c476 55%,#d9a94f);box-shadow:0 10px 24px rgba(217,169,79,.35);transition:transform .15s ease, box-shadow .15s ease}
   .submit:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(217,169,79,.45)}
   .submit:active{transform:translateY(0)}
+  .submit-row{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+  .submit-row .submit{margin-top:0}
+  .submit-save{background:linear-gradient(135deg,#f6cdd8,#f2b8c6 55%,#e8c476);color:#3a1030;box-shadow:0 10px 24px rgba(198,93,125,.30)}
   .error{display:none;margin-top:14px;background:rgba(198,93,125,.14);border:1px solid var(--pink);color:var(--pink);border-radius:12px;padding:10px 14px;font-weight:700;font-size:.9rem}
   .error.show{display:block}
   /* RESULT */
@@ -396,7 +399,10 @@
       </div>
     </div>
     <p class="error" id="error" role="alert"></p>
-    <button class="submit" type="submit">✦ 星に聞いてみる ✦</button>
+    <div class="submit-row">
+      <button class="submit" type="submit">✦ 星に聞いてみる ✦</button>
+      <button class="submit submit-save" type="submit" id="castSaveBtn">✦ 星に聞いて結果を保存する ✦</button>
+    </div>
   </form>
 
   <!-- COMPATIBILITY -->
@@ -548,13 +554,13 @@
       <button class="again" type="button" id="againBtn">もう一度占う（入力に戻る）</button>
     </section>
     <section class="card save-bar" id="natalSaveBar">
-      <h3><span class="ic">📚</span>星に聞いて結果を保存する</h3>
+      <h3><span class="ic">📚</span>この占いを保存する</h3>
       <p>自分の結果は「じぶん」、家族や友だちを占った結果は「みんな」というように分けて登録できます。保存した結果は、このスマホのブラウザに残るので、アプリを閉じても大丈夫です。</p>
       <div class="group-pick" role="group" aria-label="保存先グループ（ホロスコープ）">
         <button type="button" data-save-group="jibun" data-for="natal" aria-pressed="true">👤 じぶん</button>
         <button type="button" data-save-group="minna" data-for="natal" aria-pressed="false">👥 みんな</button>
       </div>
-      <button class="save-btn" type="button" id="natalSaveBtn">✦ 星に聞いて結果を保存する</button>
+      <button class="save-btn" type="button" id="natalSaveBtn">✦ この占いを保存する</button>
       <p class="save-done" id="natalSaveDone" role="status"></p>
     </section>
   </div>
@@ -569,7 +575,7 @@
       <button type="button" data-lib-filter="minna" aria-pressed="false">👥 みんな<span class="cnt" data-cnt="minna"></span></button>
     </div>
     <div class="lib-list" id="libList"></div>
-    <div class="lib-empty" id="libEmpty">まだ保存した占いがありません。<br>占ったあと、結果の下にある「星に聞いて結果を保存する」ボタンから登録できます 🌙</div>
+    <div class="lib-empty" id="libEmpty">まだ保存した占いがありません。<br>占ったあと、結果の下にある「この占いを保存する」ボタンから登録できます 🌙</div>
 
     <!-- COMPAT RANKING : jibun x minna, computed from saved horoscopes -->
     <div class="ranking-box" id="rankingBox" aria-label="じぶんとみんなの相性ランキング">
@@ -1134,8 +1140,11 @@ var fortuneMsgs=[
 var luckyItems=["お気に入りのハンカチ","星モチーフのアクセサリー","温かいハーブティー","小さなノートとペン","香りの良いハンドクリーム","月モチーフのキーホルダー","読みかけの本","クリアな水晶の置物"];
 var luckyActions=["朝、窓を開けて深呼吸する","机の上を5分だけ片づける","ありがとうを声に出して言う","好きな曲を1曲じっくり聴く","空を見上げて月を探す","誰かに小さな親切をする"];
 
+var castSaveFlag=false;
+document.getElementById('castSaveBtn').addEventListener('click',function(){castSaveFlag=true;});
 document.getElementById('form').addEventListener('submit',function(ev){
   ev.preventDefault();
+  var wantSave=castSaveFlag; castSaveFlag=false;
   var err=document.getElementById('error'); err.className='error'; err.textContent='';
   var parsed=readYMD('birthYear','birthMonth','birthDay');
   if(!parsed){ err.textContent='生年月日を、年・月・日すべて入力してください 🌙'; err.className='error show'; document.getElementById('birthYear').focus(); return; }
@@ -1316,6 +1325,7 @@ document.getElementById('form').addEventListener('submit',function(ev){
   for(var gi=0;gi<12;gi++){document.getElementById('cell-'+gi).classList.toggle('me',gi===sunIdx);}
   var res=document.getElementById('result'); res.className='show';
   res.scrollIntoView({behavior:'smooth',block:'start'});
+  if(wantSave){saveCurrent('natal');}
 });
 document.getElementById('againBtn').addEventListener('click',function(){
   document.getElementById('form').scrollIntoView({behavior:'smooth',block:'start'});
@@ -1788,7 +1798,7 @@ function render(){
   var list=$('libList');list.innerHTML='';
   var shown=entries.filter(function(e){return filter==='all'||e.group===filter;});
   $('libEmpty').style.display=shown.length?'none':'block';
-  if(!entries.length)$('libEmpty').innerHTML='まだ保存した占いがありません。<br>占ったあと、結果の下にある「星に聞いて結果を保存する」ボタンから登録できます 🌙';
+  if(!entries.length)$('libEmpty').innerHTML='まだ保存した占いがありません。<br>占ったあと、結果の下にある「この占いを保存する」ボタンから登録できます 🌙';
   else if(!shown.length)$('libEmpty').innerHTML='このグループには、まだ保存がありません。';
   shown.forEach(function(e){
     var card=document.createElement('div');card.className='lib-item';
@@ -1908,7 +1918,7 @@ render();
 
 <script>
 (function(){
-  var APP_VERSION = "2026.12.09.4";
+  var APP_VERSION = "2026.12.09.5";
   var dirty = false;
   document.addEventListener('input', function(){ dirty = true; }, true);
   document.addEventListener('change', function(){ dirty = true; }, true);
