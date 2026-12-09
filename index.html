@@ -121,6 +121,7 @@
   .submit-row{display:flex;flex-direction:column;gap:12px;margin-top:22px}
   .submit-row .submit{margin-top:0}
   .submit-save{background:linear-gradient(135deg,#f6cdd8,#f2b8c6 55%,#e8c476);color:#3a1030;box-shadow:0 10px 24px rgba(198,93,125,.30)}
+  input:not([type="checkbox"]),select,textarea{font-size:16px !important}
   .error{display:none;margin-top:14px;background:rgba(198,93,125,.14);border:1px solid var(--pink);color:var(--pink);border-radius:12px;padding:10px 14px;font-weight:700;font-size:.9rem}
   .error.show{display:block}
   /* RESULT */
@@ -1325,7 +1326,7 @@ document.getElementById('form').addEventListener('submit',function(ev){
   for(var gi=0;gi<12;gi++){document.getElementById('cell-'+gi).classList.toggle('me',gi===sunIdx);}
   var res=document.getElementById('result'); res.className='show';
   res.scrollIntoView({behavior:'smooth',block:'start'});
-  if(wantSave){saveCurrent('natal');}
+  if(wantSave){document.getElementById('natalSaveBtn').click();}
 });
 document.getElementById('againBtn').addEventListener('click',function(){
   document.getElementById('form').scrollIntoView({behavior:'smooth',block:'start'});
@@ -1918,7 +1919,7 @@ render();
 
 <script>
 (function(){
-  var APP_VERSION = "2026.12.09.5";
+  var APP_VERSION = "2026.12.09.6";
   var dirty = false;
   document.addEventListener('input', function(){ dirty = true; }, true);
   document.addEventListener('change', function(){ dirty = true; }, true);
