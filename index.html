@@ -218,6 +218,13 @@
   /* beginner guide */
   .guide-anchor{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(232,196,118,.12);color:var(--ink);text-decoration:none;font-weight:900;font-size:.88rem}
   .guide-anchor span{color:var(--gold)}
+  /* top menu */
+  .menu-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .menu-btn{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:999px;border:1.5px solid #e8c476;background:rgba(20,24,52,.72);color:#f6efdb;text-decoration:none;font-weight:900;font-size:.95rem;min-height:44px;box-sizing:border-box;transition:background .15s ease,transform .15s ease}
+  .menu-btn:hover{background:rgba(35,42,82,.88);transform:translateY(-1px)}
+  .menu-btn .mi{font-size:1rem;line-height:1}
+  @media (prefers-color-scheme: light){.menu-btn{background:rgba(20,24,52,.72);color:#f6efdb;border-color:#e8c476}.menu-btn:hover{background:rgba(35,42,82,.88)}}
+  #form,#librarySection,#mbtiGuide,#beginnerGuide{scroll-margin-top:14px}
   .beginner-guide{margin-top:34px}
   .beginner-guide>h2{font-family:"Shippori Mincho",serif;text-align:center;font-size:1.45rem;color:#f6efdb;line-height:1.4}
   .beginner-guide>.guide-lead{text-align:center;color:#c9c2e8;font-size:.9rem;margin-top:8px;max-width:620px;margin-left:auto;margin-right:auto}
@@ -369,9 +376,12 @@
     <span class="moon-badge">☾ WESTERN ASTROLOGY ✦</span>
     <h1>星が教える、<span class="accent">あなたの物語</span></h1>
     <p class="lead">生年月日を手入力するだけで、太陽星座・月星座、そして出生時間と地域が分かればアセンダントまで。生まれた瞬間の星の地図＝ホロスコープから、あなたの性格と運勢を読み解きます。気になるあの人との相性診断も、下のフォームからどうぞ♥</p>
-    <a class="guide-anchor" href="#beginnerGuide">🔰 占星術が初めての方へ <span>ハウス・星の意味をやさしく解説 ↓</span></a>
-    <a class="guide-anchor" href="#librarySection">📚 保存した占い <span>ほしぞら手帳を見る ↓</span></a>
-    <a class="guide-anchor" href="#mbtiGuide">🧭 星×MBTI <span>対応表を見る ↓</span></a>
+    <nav class="menu-nav" aria-label="ページ内メニュー">
+      <a class="menu-btn" href="#form"><span class="mi" aria-hidden="true">✦</span>星に聞いてみる</a>
+      <a class="menu-btn" href="#librarySection"><span class="mi" aria-hidden="true">📚</span>ほしぞら手帳</a>
+      <a class="menu-btn" href="#mbtiGuide"><span class="mi" aria-hidden="true">🧭</span>ほし×MBTI対比表</a>
+      <a class="menu-btn" href="#beginnerGuide"><span class="mi" aria-hidden="true">🔰</span>やさしい解説</a>
+    </nav>
   </header>
 
   <form class="card form-card" id="form" novalidate>
@@ -682,18 +692,18 @@
       </div>
     </div>
 
-    <!-- COMPAT RANKING : jibun x minna, computed from saved horoscopes -->
-    <div class="ranking-box" id="rankingBox" aria-label="じぶんとみんなの相性ランキング">
+    <!-- COMPAT RANKING : any saved person as base vs everyone else, computed from saved horoscopes -->
+    <div class="ranking-box" id="rankingBox" aria-label="保存した人同士の相性ランキング">
       <div class="ranking-head">
         <div>
-          <h4>🏆 じぶん × みんな 相性ランキング</h4>
-          <p>保存した相性診断ではなく、<b>ホロスコープとして保存した人同士</b>から作るランキングです。「じぶん」に保存した人を基準に、「みんな」に保存した人全員との相性をその場で計算して、スコアの高い順に並べます。相性診断をあらためて保存し直す必要はありません。</p>
+          <h4>🏆 相性ランキング</h4>
+          <p>保存した相性診断ではなく、<b>ホロスコープとして保存した人同士</b>から作るランキングです。下のプルダウンで<b>基準にする人</b>を選ぶと（「じぶん」「みんな」どちらの保存でもOK）、その人以外の保存した人全員との相性をその場で計算して、スコアの高い順に並べます。相性診断をあらためて保存し直す必要はありません。</p>
         </div>
         <span class="ranking-badge" id="rankingBadge">0組</span>
       </div>
       <div class="rank-base" id="rankBaseBox">
-        <label for="rankBaseSelect">基準にする「じぶん」 <span class="heart">♥</span> 相手は「みんな」全員</label>
-        <select id="rankBaseSelect" aria-label="基準にする、じぶんに保存した人"></select>
+        <label for="rankBaseSelect">基準にする人 <span class="heart">♥</span> 相手は保存したほかの人全員</label>
+        <select id="rankBaseSelect" aria-label="基準にする、保存した人"></select>
         <p class="base-info" id="rankBaseInfo"></p>
       </div>
       <div class="rank-summary" id="rankSummary" style="display:none">
@@ -704,7 +714,7 @@
       <div class="rank-list" id="rankList"></div>
       <div class="rank-empty" id="rankEmpty">
         <b>まだランキングを作れません</b><br>
-        ホロスコープを「👤 じぶん」と「👥 みんな」に保存すると、ここに相性ランキングが並びます ♥
+        ホロスコープを2人以上保存すると、ここに相性ランキングが並びます ♥
       </div>
     </div>
 
@@ -1942,57 +1952,58 @@ function renderRanking(){
   var summary=$('rankSummary');
   var baseSel=$('rankBaseSelect');
   var baseInfo=$('rankBaseInfo');
-  var jibunList=entries.filter(function(e){return e.type==='natal'&&e.group==='jibun';});
-  var minnaList=entries.filter(function(e){return e.type==='natal'&&e.group==='minna';});
+  var allNatals=entries.filter(function(e){return e.type==='natal';});
+  var jibunList=allNatals.filter(function(e){return e.group==='jibun';});
   var base=null,i;
-  for(i=0;i<jibunList.length;i++){ if(jibunList[i].id===rankingBaseId){ base=jibunList[i]; break; } }
-  if(!base&&jibunList.length){ base=jibunList[0]; rankingBaseId=base.id; }
+  for(i=0;i<allNatals.length;i++){ if(allNatals[i].id===rankingBaseId){ base=allNatals[i]; break; } }
+  if(!base&&allNatals.length){ base=jibunList.length?jibunList[0]:allNatals[0]; rankingBaseId=base.id; }
+  var partnerList=base?allNatals.filter(function(e){return e.id!==base.id;}):[];
   if(baseSel){
     baseSel.innerHTML='';
-    if(!jibunList.length){
-      var ph=document.createElement('option'); ph.value=''; ph.textContent='まだ「じぶん」に保存がありません';
+    if(!allNatals.length){
+      var ph=document.createElement('option'); ph.value=''; ph.textContent='まだホロスコープの保存がありません';
       baseSel.appendChild(ph); baseSel.disabled=true;
     }else{
-      jibunList.forEach(function(e){
+      allNatals.forEach(function(e){
         var opt=document.createElement('option');
         opt.value=e.id;
         var signName=e.sunName||SIGN_INFO_R[sunIdxR(e.mo,e.da)].name;
-        opt.textContent=personDisplayName(e,'あなた')+'（'+signName+' ・ '+e.y+'/'+e.mo+'/'+e.da+'）';
+        opt.textContent=(e.group==='jibun'?'👤 じぶん':'👥 みんな')+'：'+personDisplayName(e,'あなた')+'（'+signName+' ・ '+e.y+'/'+e.mo+'/'+e.da+'）';
         if(base&&e.id===base.id) opt.selected=true;
         baseSel.appendChild(opt);
       });
-      baseSel.disabled=jibunList.length<=1;
+      baseSel.disabled=allNatals.length<=1;
     }
   }
   if(baseInfo){
     if(base){
       var bSign=base.sunName||SIGN_INFO_R[sunIdxR(base.mo,base.da)].name;
       var bMoon=base.moonName||SIGN_INFO_R[moonIdxR(base.y,base.mo,base.da)].name;
-      baseInfo.textContent='基準：'+personDisplayName(base,'あなた')+' さん ・ ☉ '+bSign+' ／ ☽ '+bMoon+' ・ '+base.y+'年'+base.mo+'月'+base.da+'日生まれ ― この人と「みんな」全員との相性を計算します。';
+      baseInfo.textContent='基準：'+personDisplayName(base,'あなた')+' さん（'+(base.group==='jibun'?'👤 じぶん':'👥 みんな')+'）・ ☉ '+bSign+' ／ ☽ '+bMoon+' ・ '+base.y+'年'+base.mo+'月'+base.da+'日生まれ ― この人と、保存したほかの人全員との相性を計算します。';
     }else{
-      baseInfo.textContent='ホロスコープを占って「👤 じぶん」に保存すると、その人を基準にランキングが作れます。';
+      baseInfo.textContent='ホロスコープを占って保存すると、その人を基準にランキングが作れます。';
     }
   }
-  if(badge) badge.textContent=base?(personDisplayName(base,'あなた')+' × みんな '+minnaList.length+'組'):'0組';
+  if(badge) badge.textContent=base?(personDisplayName(base,'あなた')+' × ほかの人 '+partnerList.length+'組'):'0組';
   listEl.innerHTML='';
-  if(!jibunList.length){
+  if(!allNatals.length){
     if(summary) summary.style.display='none';
     if(emptyEl){
       emptyEl.style.display='block';
-      emptyEl.innerHTML='<b>まずは「じぶん」を保存してね</b><br>自分のホロスコープを「👤 じぶん」に保存すると、その人と「みんな」との相性ランキングがここに並びます ♥';
+      emptyEl.innerHTML='<b>まずはホロスコープを保存してね</b><br>自分のホロスコープを「👤 じぶん」、家族や友だちを「👥 みんな」に保存すると、ここに相性ランキングが並びます ♥';
     }
     return;
   }
-  if(!minnaList.length){
+  if(!partnerList.length){
     if(summary) summary.style.display='none';
     if(emptyEl){
       emptyEl.style.display='block';
-      emptyEl.innerHTML='<b>「みんな」がまだいません</b><br>家族や友だちのホロスコープを「👥 みんな」に保存すると、'+personDisplayName(base,'あなた')+' さんとの相性ランキングがここに並びます ♥';
+      emptyEl.innerHTML='<b>あと1人以上、保存が必要です</b><br>'+personDisplayName(base,'あなた')+' さんのほかに、もう1人ホロスコープを保存すると相性ランキングがここに並びます ♥';
     }
     return;
   }
   if(emptyEl) emptyEl.style.display='none';
-  var rows=minnaList.map(function(p){
+  var rows=partnerList.map(function(p){
     var c=computePairCompat(base,p);
     return {partner:p,score:c.total,verdict:c.verdict,youSign:c.youSign,patSign:c.patSign,youMoon:c.youMoon,patMoon:c.patMoon};
   });
@@ -2027,7 +2038,7 @@ function renderRanking(){
     var n2=document.createElement('span'); n2.textContent=patName;
     names.appendChild(n1); names.appendChild(heart); names.appendChild(n2);
     var meta=document.createElement('span'); meta.className='rank-meta'; meta.style.display='block';
-    meta.textContent='☉ '+r.youSign+' × '+r.patSign+' ／ ☽ '+r.youMoon+' × '+r.patMoon+' ・ '+r.partner.y+'/'+r.partner.mo+'/'+r.partner.da+'生まれ';
+    meta.textContent=(r.partner.group==='jibun'?'👤 じぶん':'👥 みんな')+' ・ ☉ '+r.youSign+' × '+r.patSign+' ／ ☽ '+r.youMoon+' × '+r.patMoon+' ・ '+r.partner.y+'/'+r.partner.mo+'/'+r.partner.da+'生まれ';
     var verdict=document.createElement('span'); verdict.className='rank-verdict'; verdict.style.display='block';
     verdict.textContent=r.verdict;
     var bar=document.createElement('span'); bar.className='rank-bar'; bar.style.display='block';
@@ -2191,7 +2202,7 @@ render();
 
 <script>
 (function(){
-  var APP_VERSION = "2026.12.09.7";
+  var APP_VERSION = "2026.12.10.1";
   var dirty = false;
   document.addEventListener('input', function(){ dirty = true; }, true);
   document.addEventListener('change', function(){ dirty = true; }, true);
