@@ -548,13 +548,13 @@
       <button class="again" type="button" id="againBtn">もう一度占う（入力に戻る）</button>
     </section>
     <section class="card save-bar" id="natalSaveBar">
-      <h3><span class="ic">📚</span>この占いを保存する</h3>
+      <h3><span class="ic">📚</span>星に聞いて結果を保存する</h3>
       <p>自分の結果は「じぶん」、家族や友だちを占った結果は「みんな」というように分けて登録できます。保存した結果は、このスマホのブラウザに残るので、アプリを閉じても大丈夫です。</p>
       <div class="group-pick" role="group" aria-label="保存先グループ（ホロスコープ）">
         <button type="button" data-save-group="jibun" data-for="natal" aria-pressed="true">👤 じぶん</button>
         <button type="button" data-save-group="minna" data-for="natal" aria-pressed="false">👥 みんな</button>
       </div>
-      <button class="save-btn" type="button" id="natalSaveBtn">✦ この占いを保存する</button>
+      <button class="save-btn" type="button" id="natalSaveBtn">✦ 星に聞いて結果を保存する</button>
       <p class="save-done" id="natalSaveDone" role="status"></p>
     </section>
   </div>
@@ -569,7 +569,7 @@
       <button type="button" data-lib-filter="minna" aria-pressed="false">👥 みんな<span class="cnt" data-cnt="minna"></span></button>
     </div>
     <div class="lib-list" id="libList"></div>
-    <div class="lib-empty" id="libEmpty">まだ保存した占いがありません。<br>占ったあと、結果の下にある「この占いを保存する」ボタンから登録できます 🌙</div>
+    <div class="lib-empty" id="libEmpty">まだ保存した占いがありません。<br>占ったあと、結果の下にある「星に聞いて結果を保存する」ボタンから登録できます 🌙</div>
 
     <!-- COMPAT RANKING : jibun x minna, computed from saved horoscopes -->
     <div class="ranking-box" id="rankingBox" aria-label="じぶんとみんなの相性ランキング">
@@ -1788,7 +1788,7 @@ function render(){
   var list=$('libList');list.innerHTML='';
   var shown=entries.filter(function(e){return filter==='all'||e.group===filter;});
   $('libEmpty').style.display=shown.length?'none':'block';
-  if(!entries.length)$('libEmpty').innerHTML='まだ保存した占いがありません。<br>占ったあと、結果の下にある「この占いを保存する」ボタンから登録できます 🌙';
+  if(!entries.length)$('libEmpty').innerHTML='まだ保存した占いがありません。<br>占ったあと、結果の下にある「星に聞いて結果を保存する」ボタンから登録できます 🌙';
   else if(!shown.length)$('libEmpty').innerHTML='このグループには、まだ保存がありません。';
   shown.forEach(function(e){
     var card=document.createElement('div');card.className='lib-item';
@@ -1908,7 +1908,7 @@ render();
 
 <script>
 (function(){
-  var APP_VERSION = "2026.12.09.3";
+  var APP_VERSION = "2026.12.09.4";
   var dirty = false;
   document.addEventListener('input', function(){ dirty = true; }, true);
   document.addEventListener('change', function(){ dirty = true; }, true);
