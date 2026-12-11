@@ -291,9 +291,10 @@
   .save-bar h3 .ic{color:var(--gold)}
   .save-bar p{color:var(--ink-soft);font-size:.88rem}
   .group-pick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
-  @media(min-width:560px){.group-pick{grid-template-columns:repeat(4,1fr)}}
-  .group-pick button{border:1.5px solid var(--line);background:transparent;color:var(--ink-soft);border-radius:999px;padding:11px 6px;font-weight:900;cursor:pointer;font-size:.95rem;white-space:nowrap}
-  .group-pick button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#231a05}
+  @media(min-width:560px){.group-pick{grid-template-columns:repeat(5,1fr)}}
+  .group-pick label{display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--line);background:transparent;color:var(--ink-soft);border-radius:999px;padding:11px 6px;font-weight:900;cursor:pointer;font-size:.95rem;white-space:nowrap}
+  .group-pick label:has(input:checked){background:var(--gold);border-color:var(--gold);color:#231a05}
+  .group-pick input{width:16px;height:16px;margin:0;accent-color:#8a6420;cursor:pointer;flex:none}
   .save-btn{width:100%;margin-top:12px;border:none;cursor:pointer;border-radius:999px;padding:13px 18px;font-weight:900;font-size:1rem;color:#231a05;background:linear-gradient(135deg,#f6dd9a,#e8c476 55%,#d9a94f)}
   .save-btn:disabled{opacity:.55;cursor:default}
   .save-done{display:none;margin-top:10px;font-size:.88rem;font-weight:900;color:var(--mint)}
@@ -320,7 +321,12 @@
   .lib-item .acts button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer;font-size:.83rem;min-height:40px}
   .lib-item .acts button.open-btn{border-color:var(--gold);color:var(--gold)}
   .lib-item .acts button.del-btn{color:var(--pink);border-color:rgba(242,184,198,.5)}
-  .lib-item .acts select{border:1.5px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:8px 12px;font-weight:900;cursor:pointer;font-size:.83rem;min-height:40px;max-width:100%}
+  .group-edit{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+  .group-edit .ge-label{font-size:.78rem;font-weight:900;color:var(--muted);letter-spacing:.04em}
+  .ge-picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .ge-picks label{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:transparent;color:var(--ink-soft);border-radius:999px;padding:7px 11px;font-weight:900;cursor:pointer;font-size:.83rem;white-space:nowrap;min-height:36px;box-sizing:border-box}
+  .ge-picks label:has(input:checked){background:var(--gold);border-color:var(--gold);color:#231a05}
+  .ge-picks input{width:15px;height:15px;margin:0;accent-color:#8a6420;cursor:pointer;flex:none}
   .lib-empty{border:1px dashed var(--line);border-radius:14px;padding:22px 16px;text-align:center;color:var(--muted);font-size:.9rem;margin-top:16px}
   /* ranking */
   .ranking-box{margin-top:22px;border:1px solid rgba(232,196,118,.45);border-radius:16px;padding:18px 16px;background:linear-gradient(180deg,rgba(232,196,118,.10),rgba(242,184,198,.06))}
@@ -552,12 +558,13 @@
     </section>
     <section class="card save-bar" id="natalSaveBar">
       <h3><span class="ic">📚</span>この占いを保存する</h3>
-      <p>自分の結果は「じぶん」、友だちは「友達」、仕事仲間は「職場」、家族や推しなどは「ほか」というように分けて登録できます。保存した結果は、このスマホのブラウザに残るので、アプリを閉じても大丈夫です。</p>
-      <div class="group-pick" role="group" aria-label="保存先グループ（ホロスコープ）">
-        <button type="button" data-save-group="jibun" data-for="natal" aria-pressed="true">👤 じぶん</button>
-        <button type="button" data-save-group="tomodachi" data-for="natal" aria-pressed="false">👥 友達</button>
-        <button type="button" data-save-group="shokuba" data-for="natal" aria-pressed="false">💼 職場</button>
-        <button type="button" data-save-group="hoka" data-for="natal" aria-pressed="false">✨ ほか</button>
+      <p>自分の結果は「じぶん」、家族は「家族」、友だちは「友達」、仕事仲間は「職場」、推しなどは「ほか」というように分けて登録できます。当てはまるグループはチェックでいくつでも選べます（例：家族でもあり職場の人でもある、など）。保存した結果は、このスマホのブラウザに残るので、アプリを閉じても大丈夫です。</p>
+      <div class="group-pick" role="group" aria-label="保存先グループ（ホロスコープ・複数選択可）">
+        <label><input type="checkbox" data-save-group="jibun" data-for="natal" checked />👤 じぶん</label>
+        <label><input type="checkbox" data-save-group="kazoku" data-for="natal" />🏠 家族</label>
+        <label><input type="checkbox" data-save-group="tomodachi" data-for="natal" />👥 友達</label>
+        <label><input type="checkbox" data-save-group="shokuba" data-for="natal" />💼 職場</label>
+        <label><input type="checkbox" data-save-group="hoka" data-for="natal" />✨ ほか</label>
       </div>
       <div class="mbti-pick">
         <label for="natalMbti">🧭 この人のMBTI<span style="color:var(--muted);font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px">任意</span></label>
@@ -710,12 +717,13 @@
     </section>
     <section class="card save-bar" id="compatSaveBar">
       <h3><span class="ic">📚</span>この相性診断を保存する</h3>
-      <p>「じぶん」「友達」「職場」「ほか」のどれかに分けて、ほしぞら手帳に登録できます。保存した結果は、このスマホのブラウザに残るので、アプリを閉じても大丈夫です。</p>
-      <div class="group-pick" role="group" aria-label="保存先グループ（相性診断）">
-        <button type="button" data-save-group="jibun" data-for="compat" aria-pressed="false">👤 じぶん</button>
-        <button type="button" data-save-group="tomodachi" data-for="compat" aria-pressed="true">👥 友達</button>
-        <button type="button" data-save-group="shokuba" data-for="compat" aria-pressed="false">💼 職場</button>
-        <button type="button" data-save-group="hoka" data-for="compat" aria-pressed="false">✨ ほか</button>
+      <p>「じぶん」「家族」「友達」「職場」「ほか」の中から当てはまるグループをチェックでいくつでも選んで、ほしぞら手帳に登録できます。保存した結果は、このスマホのブラウザに残るので、アプリを閉じても大丈夫です。</p>
+      <div class="group-pick" role="group" aria-label="保存先グループ（相性診断・複数選択可）">
+        <label><input type="checkbox" data-save-group="jibun" data-for="compat" />👤 じぶん</label>
+        <label><input type="checkbox" data-save-group="kazoku" data-for="compat" />🏠 家族</label>
+        <label><input type="checkbox" data-save-group="tomodachi" data-for="compat" checked />👥 友達</label>
+        <label><input type="checkbox" data-save-group="shokuba" data-for="compat" />💼 職場</label>
+        <label><input type="checkbox" data-save-group="hoka" data-for="compat" />✨ ほか</label>
       </div>
       <button class="save-btn" type="button" id="compatSaveBtn">✦ この相性を保存する</button>
       <p class="save-done" id="compatSaveDone" role="status"></p>
@@ -728,10 +736,11 @@
   <div class="page" id="page-library">
   <section class="card library-card" id="librarySection" aria-label="保存した占い">
     <h3>ほしぞら手帳 ― 保存した占い</h3>
-    <p class="form-note">占った結果を「じぶん」「友達」「職場」「ほか」に分けて登録できる、あなた専用の手帳です。保存はこの端末のブラウザの中に行われます。機種変更やブラウザのデータ削除に備えて、下のバックアップでファイルに書き出しておくのがおすすめです。</p>
+    <p class="form-note">占った結果を「じぶん」「家族」「友達」「職場」「ほか」に分けて登録できる、あなた専用の手帳です。1人を複数のグループに入れることもできます。保存はこの端末のブラウザの中に行われます。機種変更やブラウザのデータ削除に備えて、下のバックアップでファイルに書き出しておくのがおすすめです。</p>
     <div class="lib-tabs" role="group" aria-label="グループで絞り込み">
       <button type="button" data-lib-filter="all" aria-pressed="true">すべて<span class="cnt" data-cnt="all"></span></button>
       <button type="button" data-lib-filter="jibun" aria-pressed="false">👤 じぶん<span class="cnt" data-cnt="jibun"></span></button>
+      <button type="button" data-lib-filter="kazoku" aria-pressed="false">🏠 家族<span class="cnt" data-cnt="kazoku"></span></button>
       <button type="button" data-lib-filter="tomodachi" aria-pressed="false">👥 友達<span class="cnt" data-cnt="tomodachi"></span></button>
       <button type="button" data-lib-filter="shokuba" aria-pressed="false">💼 職場<span class="cnt" data-cnt="shokuba"></span></button>
       <button type="button" data-lib-filter="hoka" aria-pressed="false">✨ ほか<span class="cnt" data-cnt="hoka"></span></button>
@@ -1825,9 +1834,11 @@ function storeEntries(list){
   memFallback=list.slice();
   try{ window.localStorage.setItem(KEY,JSON.stringify({version:1,entries:list})); }catch(e){}
 }
-/* groups: じぶん / 友達 / 職場 / ほか (旧「みんな」は「ほか」へ自動移行) */
+/* groups: じぶん / 家族 / 友達 / 職場 / ほか（1人が複数グループに所属できる）
+   旧形式 entry.group（単一文字列・旧「みんな」含む）は entry.groups（配列）へ自動移行する */
 var GROUPS=[
   {id:'jibun',label:'じぶん',icon:'👤'},
+  {id:'kazoku',label:'家族',icon:'🏠'},
   {id:'tomodachi',label:'友達',icon:'👥'},
   {id:'shokuba',label:'職場',icon:'💼'},
   {id:'hoka',label:'ほか',icon:'✨'}
@@ -1838,24 +1849,46 @@ function normalizeGroup(g){
   if(g==='minna')return 'hoka'; /* 旧グループ「みんな」→「ほか」 */
   return GROUP_MAP[g]?g:'hoka';
 }
+/* 文字列／配列／未設定のどれでも、重複なし・定義順・最低1つのグループID配列にする */
+function normalizeGroups(v){
+  var list=Array.isArray(v)?v:((v==null||v==='')?[]:[v]);
+  var seen={};
+  list.forEach(function(g){seen[normalizeGroup(g)]=true;});
+  var out=GROUPS.filter(function(g){return seen[g.id];}).map(function(g){return g.id;});
+  return out.length?out:['hoka'];
+}
+function entryGroups(e){
+  if(!e)return ['hoka'];
+  return normalizeGroups(Array.isArray(e.groups)?e.groups:e.group);
+}
+function inGroup(e,id){return entryGroups(e).indexOf(id)>=0;}
 function groupLabel(g){var x=GROUP_MAP[normalizeGroup(g)];return x.icon+' '+x.label;}
 function groupName(g){return GROUP_MAP[normalizeGroup(g)].label;}
 function groupIcon(g){return GROUP_MAP[normalizeGroup(g)].icon;}
 function groupOrder(g){return GROUPS.indexOf(GROUP_MAP[normalizeGroup(g)]);}
+function groupsLabel(e){return entryGroups(e).map(groupLabel).join('・');}
+function groupsName(e){return entryGroups(e).map(groupName).join('・');}
+function groupIcons(e){return entryGroups(e).map(groupIcon).join('');}
+function entryGroupOrder(e){return groupOrder(entryGroups(e)[0]);}
+/* 旧形式（group単一）を新形式（groups配列）へ移行する。変更があれば true */
+function migrateEntryGroups(e){
+  if(!e||typeof e!=='object')return false;
+  var ng=entryGroups(e);
+  var changed=('group' in e)||JSON.stringify(e.groups)!==JSON.stringify(ng);
+  e.groups=ng;
+  if('group' in e)delete e.group;
+  return changed;
+}
 var entries=loadEntries();
-/* 既存データの移行：旧「みんな」など知らないグループ名は「ほか」に寄せて保存し直す（データは消えない） */
+/* 既存データの移行：旧 group 単一・旧「みんな」は groups 配列に寄せて保存し直す（データは消えない） */
 (function(){
   var migrated=false;
-  entries.forEach(function(e){
-    if(!e)return;
-    var ng=normalizeGroup(e.group);
-    if(e.group!==ng){e.group=ng;migrated=true;}
-  });
+  entries.forEach(function(e){ if(migrateEntryGroups(e))migrated=true; });
   if(migrated)storeEntries(entries);
 })();
 var filter='all';
 var rankingBaseId=null;
-var pickedGroup={natal:'jibun',compat:'tomodachi'};
+var pickedGroups={natal:['jibun'],compat:['tomodachi']};
 function $(id){return document.getElementById(id);}
 function pad2(n){return (n<10?'0':'')+n;}
 function uid(){return 'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
@@ -1871,16 +1904,24 @@ function libMsg(msg,isErr){
   var m=$('libMsg'); if(!m)return;
   m.textContent=msg; m.className='lib-msg show'+(isErr?' err':'');
 }
-/* group pickers */
-function setPickedGroup(kind,group){
-  pickedGroup[kind]=normalizeGroup(group);
-  Array.prototype.forEach.call(document.querySelectorAll('[data-save-group][data-for="'+kind+'"]'),function(b){
-    b.setAttribute('aria-pressed',b.getAttribute('data-save-group')===pickedGroup[kind]?'true':'false');
+/* group pickers（チェックボックスで複数選択） */
+function setPickedGroups(kind,groups){
+  pickedGroups[kind]=normalizeGroups(groups);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-save-group][data-for="'+kind+'"]'),function(cb){
+    cb.checked=pickedGroups[kind].indexOf(cb.getAttribute('data-save-group'))>=0;
   });
 }
-Array.prototype.forEach.call(document.querySelectorAll('[data-save-group]'),function(btn){
-  btn.addEventListener('click',function(){
-    setPickedGroup(btn.getAttribute('data-for'),btn.getAttribute('data-save-group'));
+function readPickedGroups(kind){
+  var out=[];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-save-group][data-for="'+kind+'"]'),function(cb){
+    if(cb.checked)out.push(cb.getAttribute('data-save-group'));
+  });
+  pickedGroups[kind]=out;
+  return out;
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-save-group]'),function(cb){
+  cb.addEventListener('change',function(){
+    readPickedGroups(cb.getAttribute('data-for'));
   });
 });
 /* read current results */
@@ -1940,7 +1981,11 @@ function saveCurrent(kind){
   var data=kind==='natal'?readNatal():readCompat();
   var doneEl=$(kind==='natal'?'natalSaveDone':'compatSaveDone');
   if(!data){toast('まず占ってから保存してね 🌙');return;}
-  data.group=normalizeGroup(pickedGroup[kind]);
+  var picked=readPickedGroups(kind);
+  var autoHoka=false;
+  if(!picked.length){picked=['hoka'];autoHoka=true;setPickedGroups(kind,picked);}
+  data.groups=normalizeGroups(picked);
+  if('group' in data)delete data.group;
   data.savedAt=new Date().toISOString();
   var key=dedupeKey(data),found=-1;
   for(var i=0;i<entries.length;i++){if(dedupeKey(entries[i])===key){found=i;break;}}
@@ -1948,13 +1993,13 @@ function saveCurrent(kind){
     data.id=entries[found].id;
     entries[found]=data;
     storeEntries(entries);render();
-    if(doneEl){doneEl.textContent='✓ 手帳の内容を更新しました（'+groupName(data.group)+'）';doneEl.className='save-done show';}
+    if(doneEl){doneEl.textContent='✓ 手帳の内容を更新しました（'+groupsName(data)+(autoHoka?'・グループ未選択のため':'')+'）';doneEl.className='save-done show';}
     toast('手帳を更新しました ✦');
   }else{
     data.id=uid();
     entries.unshift(data);
     storeEntries(entries);render();
-    if(doneEl){doneEl.textContent='✓ 「'+groupName(data.group)+'」に保存しました。メニューの「ほしぞら手帳」でいつでも見返せます';doneEl.className='save-done show';}
+    if(doneEl){doneEl.textContent='✓ 「'+groupsName(data)+'」に保存しました'+(autoHoka?'（グループ未選択のため）':'')+'。メニューの「ほしぞら手帳」でいつでも見返せます';doneEl.className='save-done show';}
     toast('ほしぞら手帳に保存しました ✦');
   }
 }
@@ -1973,7 +2018,7 @@ function openEntry(e){
     if(e.hasTime){$('birthHour').value=e.hh;$('birthMinute').value=pad2(e.mm||0);}
     $('birthplace').value=(e.placeIdx!=null&&e.placeIdx!=='')?String(e.placeIdx):'';
     submitForm($('form'));
-    setPickedGroup('natal',e.group);
+    setPickedGroups('natal',entryGroups(e));
     if($('natalMbti'))$('natalMbti').value=e.mbti||'';
   }else{
     if(window.showPage)window.showPage('compat');
@@ -1983,7 +2028,7 @@ function openEntry(e){
     $('cPartnerYear').value=e.pat.y;$('cPartnerMonth').value=e.pat.mo;$('cPartnerDay').value=e.pat.da;
     if($('cYourMbti'))$('cYourMbti').value=e.youMbti||'';
     if($('cPartnerMbti'))$('cPartnerMbti').value=e.patMbti||'';
-    setPickedGroup('compat',e.group);
+    setPickedGroups('compat',entryGroups(e));
     submitForm($('compatForm'));
   }
 }
@@ -2123,7 +2168,7 @@ function renderStarMbti(){
   var emptyEl=$('smEmpty'), badge=$('smBadge');
   var natals=entries.filter(function(e){return e.type==='natal';});
   natals.sort(function(a,b){
-    var oa=groupOrder(a.group),ob=groupOrder(b.group);
+    var oa=entryGroupOrder(a),ob=entryGroupOrder(b);
     if(oa!==ob) return oa-ob;
     return String(b.savedAt||'').localeCompare(String(a.savedAt||''));
   });
@@ -2135,7 +2180,7 @@ function renderStarMbti(){
     var tend=mbtiTendency(e);
     var row=document.createElement('div'); row.className='sm-row';
     var nm=document.createElement('div'); nm.className='sm-name';
-    nm.textContent=groupIcon(e.group)+' '+(personHasName(e)?e.name+' さん':personDisplayName(e));
+    nm.textContent=groupIcons(e)+' '+(personHasName(e)?e.name+' さん':personDisplayName(e));
     var meta=document.createElement('div'); meta.className='sm-meta';
     meta.textContent='☉ '+(e.sunName||'―')+(e.moonName?' ／ ☽ '+e.moonName:'')+(e.ascName?' ／ ↑ '+e.ascName:'');
     var cmp=document.createElement('div'); cmp.className='sm-cmp';
@@ -2198,7 +2243,7 @@ function renderRanking(){
   var baseSel=$('rankBaseSelect');
   var baseInfo=$('rankBaseInfo');
   var allNatals=entries.filter(function(e){return e.type==='natal';});
-  var jibunList=allNatals.filter(function(e){return e.group==='jibun';});
+  var jibunList=allNatals.filter(function(e){return inGroup(e,'jibun');});
   var base=null,i;
   for(i=0;i<allNatals.length;i++){ if(allNatals[i].id===rankingBaseId){ base=allNatals[i]; break; } }
   if(!base&&allNatals.length){ base=jibunList.length?jibunList[0]:allNatals[0]; rankingBaseId=base.id; }
@@ -2213,7 +2258,7 @@ function renderRanking(){
         var opt=document.createElement('option');
         opt.value=e.id;
         var signName=e.sunName||SIGN_INFO_R[sunIdxR(e.mo,e.da)].name;
-        opt.textContent=groupLabel(e.group)+'：'+(personHasName(e)?(personDisplayName(e)+'（'+signName+' ・ '+e.y+'/'+e.mo+'/'+e.da+'）'):personDisplayName(e));
+        opt.textContent=groupsLabel(e)+'：'+(personHasName(e)?(personDisplayName(e)+'（'+signName+' ・ '+e.y+'/'+e.mo+'/'+e.da+'）'):personDisplayName(e));
         if(base&&e.id===base.id) opt.selected=true;
         baseSel.appendChild(opt);
       });
@@ -2225,8 +2270,8 @@ function renderRanking(){
       var bSign=base.sunName||SIGN_INFO_R[sunIdxR(base.mo,base.da)].name;
       var bMoon=base.moonName||SIGN_INFO_R[moonIdxR(base.y,base.mo,base.da)].name;
       baseInfo.textContent=personHasName(base)
-        ?'基準：'+base.name+' さん（'+groupLabel(base.group)+'）・ ☉ '+bSign+' ／ ☽ '+bMoon+' ・ '+base.y+'年'+base.mo+'月'+base.da+'日生まれ ― この人と、保存したほかの人全員との相性を計算します。'
-        :'基準：'+personDisplayName(base)+'（'+groupLabel(base.group)+'）・ ☉ '+bSign+' ／ ☽ '+bMoon+' ― この人と、保存したほかの人全員との相性を計算します。';
+        ?'基準：'+base.name+' さん（'+groupsLabel(base)+'）・ ☉ '+bSign+' ／ ☽ '+bMoon+' ・ '+base.y+'年'+base.mo+'月'+base.da+'日生まれ ― この人と、保存したほかの人全員との相性を計算します。'
+        :'基準：'+personDisplayName(base)+'（'+groupsLabel(base)+'）・ ☉ '+bSign+' ／ ☽ '+bMoon+' ― この人と、保存したほかの人全員との相性を計算します。';
     }else{
       baseInfo.textContent='ホロスコープを占って保存すると、その人を基準にランキングが作れます。';
     }
@@ -2237,7 +2282,7 @@ function renderRanking(){
     if(summary) summary.style.display='none';
     if(emptyEl){
       emptyEl.style.display='block';
-      emptyEl.innerHTML='<b>まずはホロスコープを保存してね</b><br>自分のホロスコープを「👤 じぶん」、友だちや職場の人を「👥 友達」「💼 職場」などに保存すると、ここに相性ランキングが並びます ♥';
+      emptyEl.innerHTML='<b>まずはホロスコープを保存してね</b><br>自分のホロスコープを「👤 じぶん」、家族・友だち・職場の人を「🏠 家族」「👥 友達」「💼 職場」などに保存すると、ここに相性ランキングが並びます ♥';
     }
     return;
   }
@@ -2289,7 +2334,7 @@ function renderRanking(){
     var n2=document.createElement('span'); n2.textContent=patName;
     names.appendChild(n1); names.appendChild(heart); names.appendChild(n2);
     var meta=document.createElement('span'); meta.className='rank-meta'; meta.style.display='block';
-    meta.textContent=groupLabel(r.partner.group)+' ・ ☉ '+r.youSign+' × '+r.patSign+' ／ ☽ '+r.youMoon+' × '+r.patMoon+' ・ '+r.partner.y+'/'+r.partner.mo+'/'+r.partner.da+'生まれ';
+    meta.textContent=groupsLabel(r.partner)+' ・ ☉ '+r.youSign+' × '+r.patSign+' ／ ☽ '+r.youMoon+' × '+r.patMoon+' ・ '+r.partner.y+'/'+r.partner.mo+'/'+r.partner.da+'生まれ';
     var verdict=document.createElement('span'); verdict.className='rank-verdict'; verdict.style.display='block';
     verdict.textContent=r.verdict;
     var bar=document.createElement('span'); bar.className='rank-bar'; bar.style.display='block';
@@ -2306,24 +2351,36 @@ function renderRanking(){
   });
 }
 /* render library */
-function render(){
+function updateLibCounts(){
   var counts={all:entries.length};
   GROUPS.forEach(function(g){counts[g.id]=0;});
-  entries.forEach(function(e){counts[normalizeGroup(e.group)]++;});
+  entries.forEach(function(e){
+    entryGroups(e).forEach(function(id){counts[id]++;});
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-cnt]'),function(el){
     el.textContent='（'+(counts[el.getAttribute('data-cnt')]||0)+'）';
   });
+}
+function render(){
+  updateLibCounts();
   var list=$('libList');list.innerHTML='';
-  var shown=entries.filter(function(e){return filter==='all'||normalizeGroup(e.group)===filter;});
+  var shown=entries.filter(function(e){return filter==='all'||inGroup(e,filter);});
   $('libEmpty').style.display=shown.length?'none':'block';
   if(!entries.length)$('libEmpty').innerHTML='まだ保存した占いがありません。<br>占ったあと、結果の下にある「この占いを保存する」ボタンから登録できます 🌙';
   else if(!shown.length)$('libEmpty').innerHTML='このグループには、まだ保存がありません。';
   shown.forEach(function(e){
     var card=document.createElement('div');card.className='lib-item';
     var tags=document.createElement('div');tags.className='tags';
-    var g=document.createElement('span');g.className='tag-g';g.textContent=groupLabel(e.group);
     var t=document.createElement('span');t.className='tag-t';t.textContent=e.type==='natal'?'✦ ホロスコープ':'♥ 相性診断';
-    tags.appendChild(g);tags.appendChild(t);
+    function refreshGroupTags(){
+      Array.prototype.forEach.call(tags.querySelectorAll('.tag-g'),function(el){el.parentNode.removeChild(el);});
+      entryGroups(e).forEach(function(id){
+        var g=document.createElement('span');g.className='tag-g';g.textContent=groupLabel(id);
+        tags.insertBefore(g,t);
+      });
+    }
+    tags.appendChild(t);
+    refreshGroupTags();
     if(e.type==='natal'&&e.mbti){
       var mt=document.createElement('span');mt.className='tag-t';
       mt.textContent='🧭 MBTI '+e.mbti+(MBTI_NICK[e.mbti]?'（'+MBTI_NICK[e.mbti]+'）':'');
@@ -2357,21 +2414,39 @@ function render(){
     var acts=document.createElement('div');acts.className='acts';
     var openB=document.createElement('button');openB.type='button';openB.className='open-btn';openB.textContent='結果を開く';
     openB.addEventListener('click',function(){openEntry(e);});
-    var moveSel=document.createElement('select');
-    moveSel.setAttribute('aria-label','グループを移動');
+    var groupEdit=document.createElement('div');groupEdit.className='group-edit';
+    var geLabel=document.createElement('div');geLabel.className='ge-label';
+    geLabel.textContent='グループ（複数選べます）';
+    var gePicks=document.createElement('div');gePicks.className='ge-picks';
     GROUPS.forEach(function(gr){
-      var opt=document.createElement('option');opt.value=gr.id;
-      var isCur=gr.id===normalizeGroup(e.group);
-      opt.textContent=isCur?(gr.icon+' '+gr.label+'（現在）'):('「'+gr.label+'」へ移動');
-      if(isCur)opt.selected=true;
-      moveSel.appendChild(opt);
+      var lab=document.createElement('label');
+      var cb=document.createElement('input');
+      cb.type='checkbox';cb.value=gr.id;cb.checked=inGroup(e,gr.id);
+      cb.setAttribute('aria-label',gr.label+'グループ');
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(gr.icon+' '+gr.label));
+      cb.addEventListener('change',function(){
+        var selected=[];
+        Array.prototype.forEach.call(gePicks.querySelectorAll('input[type="checkbox"]'),function(x){
+          if(x.checked)selected.push(x.value);
+        });
+        var autoHoka=false;
+        if(!selected.length){
+          selected=['hoka'];autoHoka=true;
+          Array.prototype.forEach.call(gePicks.querySelectorAll('input[type="checkbox"]'),function(x){
+            x.checked=(x.value==='hoka');
+          });
+        }
+        e.groups=normalizeGroups(selected);
+        if('group' in e)delete e.group;
+        e.savedAt=new Date().toISOString();
+        storeEntries(entries);
+        refreshGroupTags();updateLibCounts();renderRanking();renderStarMbti();
+        toast(autoHoka?'グループは1つ以上必要なので「ほか」に入れました':'グループを「'+groupsName(e)+'」にしました');
+      });
+      gePicks.appendChild(lab);
     });
-    moveSel.addEventListener('change',function(){
-      var dest=normalizeGroup(this.value);
-      if(dest===normalizeGroup(e.group))return;
-      e.group=dest;e.savedAt=new Date().toISOString();
-      storeEntries(entries);render();toast('「'+groupName(dest)+'」に移しました');
-    });
+    groupEdit.appendChild(geLabel);groupEdit.appendChild(gePicks);
     var delB=document.createElement('button');delB.type='button';delB.className='del-btn';delB.textContent='削除';
     delB.addEventListener('click',function(){
       if(delB.getAttribute('data-arm')==='1'){
@@ -2382,8 +2457,9 @@ function render(){
         setTimeout(function(){delB.removeAttribute('data-arm');delB.textContent='削除';},3500);
       }
     });
-    acts.appendChild(openB);acts.appendChild(moveSel);acts.appendChild(delB);
+    acts.appendChild(openB);acts.appendChild(delB);
     card.appendChild(acts);
+    card.appendChild(groupEdit);
     list.appendChild(card);
   });
   renderRanking();
@@ -2427,7 +2503,7 @@ $('importFile').addEventListener('change',function(){
       var added=0,updated=0;
       list.forEach(function(raw){
         if(!raw||(raw.type!=='natal'&&raw.type!=='compat'))return;
-        raw.group=normalizeGroup(raw.group); /* 旧バックアップの「みんな」は「ほか」へ */
+        migrateEntryGroups(raw); /* 旧バックアップ（group単一・「みんな」含む）も groups 配列へ移行 */
         if(!raw.savedAt)raw.savedAt=new Date().toISOString();
         var key=dedupeKey(raw),found=-1;
         for(var i=0;i<entries.length;i++){if(dedupeKey(entries[i])===key){found=i;break;}}
@@ -2498,7 +2574,7 @@ Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'),function(
 
 <script>
 (function(){
-  var APP_VERSION = "2026.12.10.4";
+  var APP_VERSION = "2026.12.11.1";
   var dirty = false;
   document.addEventListener('input', function(){ dirty = true; }, true);
   document.addEventListener('change', function(){ dirty = true; }, true);
